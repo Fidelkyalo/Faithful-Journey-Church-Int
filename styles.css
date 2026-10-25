@@ -281,6 +281,68 @@
     .nl-form{max-width:100%;}
   }
 
+/* ===== Pastor's Word / Apostle's Word ===== */
+.pastor-word{
+  background:var(--indigo-deep);
+  border-top:1px solid var(--paper-line);
+  border-bottom:1px solid var(--paper-line);
+  padding:72px 0;
+}
+.pastor-word-inner{
+  display:grid; grid-template-columns:1fr 1.6fr; gap:64px; align-items:start;
+}
+.pastor-word-label{
+  position:sticky; top:110px;
+}
+.pastor-word-label .eyebrow{margin-bottom:18px;}
+.pastor-word-label h3{font-size:clamp(22px,2.4vw,30px); color:var(--white); line-height:1.2; margin-bottom:10px;}
+.pastor-word-label .who{display:flex; align-items:center; gap:14px; margin-top:22px;}
+.pastor-word-label .who .avatar-sm{width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--gold),var(--rust)); flex-shrink:0; overflow:hidden;}
+.pastor-word-label .who .avatar-sm img{width:100%; height:100%; object-fit:cover;}
+.pastor-word-label .who .name{font-size:14px; font-weight:600; color:var(--white);}
+.pastor-word-label .who .role{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold-soft); margin-top:2px;}
+.pastor-word-body{display:grid; gap:32px;}
+.pw-block{border-left:2px solid var(--gold); padding-left:22px;}
+.pw-block .pw-tag{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; display:block;}
+.pw-block h4{font-size:19px; color:var(--white); margin-bottom:10px;}
+.pw-block p{color:rgba(255,253,248,0.72); font-size:15px; line-height:1.75;}
+
+/* Apostle's Word on ministries.html */
+.apostle-word{
+  background:linear-gradient(135deg,var(--indigo-deep) 0%, #111d3b 100%);
+  border:1px solid rgba(221,162,61,0.22);
+  border-radius:2px;
+  padding:48px 50px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:56px;
+}
+.apostle-word::before{
+  content:"\201C";
+  position:absolute; top:-10px; right:36px;
+  font-family:'Fraunces',serif; font-size:140px;
+  color:var(--gold); opacity:0.12; line-height:1;
+  pointer-events:none;
+}
+.apostle-word .eyebrow{margin-bottom:18px;}
+.apostle-word blockquote{
+  font-family:'Fraunces',serif; font-size:clamp(17px,2vw,22px);
+  font-style:italic; color:var(--white); line-height:1.65;
+  max-width:820px; position:relative; z-index:1;
+  margin-bottom:24px;
+}
+.apostle-word .apostle-sig{display:flex; align-items:center; gap:16px;}
+.apostle-word .apostle-sig .av{width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,var(--gold),var(--rust)); overflow:hidden; flex-shrink:0;}
+.apostle-word .apostle-sig .av img{width:100%; height:100%; object-fit:cover;}
+.apostle-word .apostle-sig .sname{font-size:14.5px; font-weight:600; color:var(--white);}
+.apostle-word .apostle-sig .srole{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold-soft); margin-top:2px;}
+
+@media (max-width:900px){
+  .pastor-word-inner{grid-template-columns:1fr;}
+  .pastor-word-label{position:static;}
+  .apostle-word{padding:32px 28px;}
+}
+
 /* ===== Interior page hero ===== */
 .page-hero{
   background:linear-gradient(180deg, var(--indigo-deep) 0%, var(--indigo) 100%);
