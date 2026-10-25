@@ -606,6 +606,8 @@
 
 /* ===== Watch Live / Listen on the Go ===== */
 .live-dot{width:8px;height:8px;border-radius:50%;background:#e5484d;display:inline-block;margin-right:7px;}
+.btn-outline{border-color:rgba(255,253,248,0.9)!important;color:var(--indigo-deep)!important;background:rgba(248,248,248,0.92)!important;}
+.btn-outline:hover{background:#fffdf8!important;border-color:#fffdf8!important;transform:translateY(-1px);}
 .nav-cta .btn{padding:9px 14px;font-size:12.5px;}
 .path-nav ul{gap:22px;}
 @media (max-width:1180px){.path-nav{display:none;}.mobile-toggle{display:block;}}
