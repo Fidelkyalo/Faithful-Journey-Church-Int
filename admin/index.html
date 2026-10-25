@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | Faithful Journey</title>
+<style>
+:root{--ink:#12162a;--indigo:#0f1428;--gold:#dda23d;--line:#e2d6b8;--bg:#f8f3e7}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+#login{max-width:340px;margin:12vh auto;background:#fff;padding:30px;border:1px solid var(--line)}#login h2{margin-top:0}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);font:inherit;background:#fff;color:var(--ink)}
+button{font:inherit;cursor:pointer;padding:9px 14px;border:1px solid var(--indigo);background:var(--indigo);color:#fff}button.g{background:var(--gold);color:var(--indigo);border-color:var(--gold)}button.l{background:none;color:var(--ink);border-color:var(--line)}
+#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}aside{background:var(--indigo);padding:18px 10px}aside b{color:var(--gold);display:block;padding:6px 10px 14px}aside a{display:block;color:#ddd;padding:9px 10px;cursor:pointer}aside a.on,aside a:hover{background:#ffffff14;color:#fff}
+main{padding:24px;overflow:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;color:#666}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.bar h2{margin:0;flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);padding:16px}.card b{font-size:26px;display:block}
+dialog{border:1px solid var(--line);padding:22px;width:min(560px,94vw)}dialog label{display:block;margin:10px 0 3px;font-size:12px;text-transform:capitalize;color:#555}dialog label.c{display:flex;gap:8px;align-items:center}dialog label.c input{width:auto}
+.w{overflow-x:auto}@media(max-width:760px){#app{grid-template-columns:1fr}aside{display:flex;flex-wrap:wrap}}
+</style></head><body>
+<div id="login"><h2>Church admin</h2><input id="em" type="email" placeholder="Email"><br><br><input id="pw" type="password" placeholder="Password"><br><br><button class="g" id="go">Sign in</button><p id="msg" style="color:#b00"></p></div>
+<div id="app" hidden><aside><b>Faithful Journey</b><div id="nav"></div><a id="out">Sign out</a></aside><main id="main"></main></div>
+<dialog id="dlg"><form method="dialog" id="frm"></form></dialog>
+<script src="../js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const C=window.FJ_CONFIG||{},$=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(!C.SUPABASE_ANON_KEY){document.body.innerHTML='<p style="padding:40px">Add your Supabase anon key to <code>js/config.js</code>, then reload.</p>'}else{
+const sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
+const ST=(...a)=>'select:'+a.join(',');
+const T={
+ sermons:{n:'Sermons',o:'date',cols:['title','speaker','series','date','published'],f:['title','speaker','series','topic','scripture','date:date','video_url','audio_url','notes_url','description:area','published:bool']},
+ events:{n:'Events',o:'event_date',cols:['title','category','event_date','published'],f:['title','category','event_date:datetime-local','location','capacity:number','description:area','published:bool']},
+ ministries:{n:'Ministries & pastors',o:'sort_order',asc:1,cols:['name','leader_name','leader_title','published'],f:['name','slug','short:area','leader_name','leader_title','leader_bio:area','leader_phone','leader_email','leader_photo_url','meets','sort_order:number','published:bool']},
+ testimonies:{n:'Testimonies',nonew:1,cols:['name','category','status','created_at'],f:['name','category','format','content:area','status:'+ST('pending','approved','rejected')]},
+ prayer_requests:{n:'Prayer requests',nonew:1,cols:['name','category','status','prayed_count','created_at'],f:['content:area','category','confidential:bool','status:'+ST('open','answered','hidden')]},
+ contact_messages:{n:'Messages',nonew:1,cols:['name','email','subject','message','status','created_at'],f:['status:'+ST('new','read','replied')]},
+ event_registrations:{n:'Event registrations',nonew:1,cols:['event_title','name','email','volunteer','checkin_token','checked_in'],f:['checked_in:bool']},
+ ministry_signups:{n:'Ministry sign-ups',nonew:1,cols:['ministry_slug','name','email','phone','involvement','created_at'],f:[]},
+ newsletter_subscribers:{n:'Subscribers',nonew:1,cols:['email','created_at'],f:[]},
+ donations:{n:'Donations',nonew:1,cols:['donor_name','donor_email','amount_kes','fund','method','status','created_at'],f:['status:'+ST('pending','confirmed','failed')]},
+ profiles:{n:'Users & admins',nonew:1,nodel:1,cols:['full_name','email','role','created_at'],f:['full_name','role:'+ST('member','editor','admin')]}
+};
+let cur,rows=[];
+const nav=()=>{$('#nav').innerHTML='<a data-v="dash">Dashboard</a>'+Object.keys(T).map(k=>'<a data-v="'+k+'">'+T[k].n+'</a>').join('')+'<a data-v="set">Live &amp; listen links</a>';
+ $('#nav').onclick=e=>{const v=e.target.dataset.v;if(!v)return;[...$('#nav').children].forEach(a=>a.classList.toggle('on',a===e.target));v==='dash'?dash():v==='set'?settings():list(v)}};
+async function dash(){const q=[['Sermons','sermons'],['Events','events'],['Pending testimonies','testimonies','status','pending'],['Open prayer requests','prayer_requests','status','open'],['New messages','contact_messages','status','new'],['Subscribers','newsletter_subscribers'],['Pending donations','donations','status','pending']];
+ const r=await Promise.all(q.map(x=>{let b=sb.from(x[1]).select('*',{count:'exact',head:true});if(x[2])b=b.eq(x[2],x[3]);return b}));
+ $('#main').innerHTML='<div class="bar"><h2>Dashboard</h2></div><div class="cards">'+q.map((x,i)=>'<div class="card"><b>'+(r[i].count??'–')+'</b>'+x[0]+'</div>').join('')+'</div>'}
+async function list(t){cur=t;const c=T[t],r=await sb.from(t).select('*').order(c.o||'created_at',{ascending:!!c.asc}).limit(500);if(r.error){$('#main').innerHTML='<p>'+esc(r.error.message)+'</p>';return}rows=r.data;
+ $('#main').innerHTML='<div class="bar"><h2>'+c.n+' ('+rows.length+')</h2>'+(c.nonew?'':'<button class="g" id="new">+ New</button>')+'<button class="l" id="csv">Export CSV</button></div><div class="w"><table><tr>'+c.cols.map(x=>'<th>'+x.replace(/_/g,' ')+'</th>').join('')+'<th></th></tr>'+rows.map((x,i)=>'<tr>'+c.cols.map(k=>'<td>'+(typeof x[k]==='boolean'?(x[k]?'✓':'–'):esc(String(x[k]??'').slice(0,70)))+'</td>').join('')+'<td style="white-space:nowrap">'+(c.f.length?'<button class="l" data-e="'+i+'">Edit</button> ':'')+(c.nodel?'':'<button class="l" data-d="'+i+'">Delete</button>')+'</td></tr>').join('')+'</table></div>';
+ const nb=$('#new');if(nb)nb.onclick=()=>form();$('#csv').onclick=csv;
+ $('#main').onclick=async e=>{const d=e.target.dataset;if(d.e!=null)form(rows[d.e]);if(d.d!=null&&confirm('Delete this record?')){const x=await sb.from(cur).delete().eq('id',rows[d.d].id);x.error?alert(x.error.message):list(cur)}}}
+function form(row){const c=T[cur];row=row||{};
+ $('#frm').innerHTML='<h3>'+(row.id?'Edit':'New')+' '+c.n.toLowerCase()+'</h3>'+c.f.map(s=>{const[n,ty,o]=s.split(':'),v=row[n];const L=n.replace(/_/g,' ');
+  if(ty==='bool')return'<label class="c"><input type="checkbox" name="'+n+'" '+(v!==false&&(v||!row.id&&n==='published')?'checked':'')+'> '+L+'</label>';
+  if(ty==='area')return'<label>'+L+'</label><textarea name="'+n+'" rows="4">'+esc(v)+'</textarea>';
+  if(ty==='select')return'<label>'+L+'</label><select name="'+n+'">'+o.split(',').map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('')+'</select>';
+  const val=ty==='datetime-local'&&v?new Date(new Date(v)-new Date(v).getTimezoneOffset()*6e4).toISOString().slice(0,16):(v??'');
+  return'<label>'+L+'</label><input name="'+n+'" type="'+(ty||'text')+'" value="'+esc(val)+'">'}).join('')+'<p><button class="g" id="sv" value="x">Save</button> <button class="l" value="cancel">Cancel</button></p>';
+ $('#dlg').showModal();$('#sv').onclick=async e=>{e.preventDefault();const o={};c.f.forEach(s=>{const[n,ty]=s.split(':'),el=$('#frm [name='+n+']');o[n]=ty==='bool'?el.checked:el.value===''?null:ty==='number'?+el.value:ty==='datetime-local'?new Date(el.value).toISOString():el.value});
+  const x=row.id?await sb.from(cur).update(o).eq('id',row.id):await sb.from(cur).insert(o);if(x.error)return alert(x.error.message);$('#dlg').close();list(cur)}}
+function csv(){const k=Object.keys(rows[0]||{}),b=[k.join(',')].concat(rows.map(r=>k.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(','))).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'text/csv'}));a.download=cur+'.csv';a.click()}
+async function settings(){const r=await sb.from('site_settings').select('value').eq('key','links').maybeSingle(),v=(r.data&&r.data.value)||{},K=[['youtube','YouTube live/channel URL'],['facebook','Facebook live/page URL'],['instagram','Instagram URL'],['spotify','Spotify podcast/show URL'],['podbean','Podbean podcast URL']];
+ $('#main').innerHTML='<div class="bar"><h2>Live &amp; listen links</h2></div><p>These power the “Watch Live” and “Listen on the Go” buttons. Leave blank to show “Coming soon”.</p><div style="max-width:560px">'+K.map(k=>'<label>'+k[1]+'</label><input id="L_'+k[0]+'" value="'+esc(v[k[0]]||'')+'">').join('')+'<p><button class="g" id="sl">Save links</button></p></div>';
+ $('#sl').onclick=async()=>{const o={};K.forEach(k=>o[k[0]]=$('#L_'+k[0]).value.trim());const x=await sb.from('site_settings').upsert({key:'links',value:o});alert(x.error?x.error.message:'Saved')}}
+async function enter(){const u=(await sb.auth.getUser()).data.user;if(!u)return;const p=await sb.from('profiles').select('role').eq('id',u.id).maybeSingle();
+ if(!p.data||!['admin','editor'].includes(p.data.role)){await sb.auth.signOut();$('#msg').textContent='This account doesn’t have admin access.';return}
+ $('#login').hidden=true;$('#app').hidden=false;nav();dash()}
+$('#go').onclick=async()=>{const r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});r.error?$('#msg').textContent=r.error.message:enter()};
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+enter()}
+</script></body></html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faithful Journey Church International | Journeying with Christ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
+        <path d="M16 2 L16 30" stroke="#dda23d" stroke-width="1.4"/>
+        <path d="M4 24 Q16 10 28 24" stroke="#f8f3e7" stroke-width="1.6" fill="none"/>
+        <circle cx="16" cy="9" r="3.2" fill="#dda23d"/>
+      </svg>
+      <span class="brand-text">Faithful Journey<span>Church International</span></span>
+    </a>
+
+    <nav class="path-nav">
+      <svg viewBox="0 0 100 2" preserveAspectRatio="none"><line x1="0" y1="1" x2="100" y2="1" stroke="rgba(255,253,248,0.14)" stroke-width="1"/></svg>
+      <ul>
+        <li><a href="about.html"><span class="dot"></span>About</a></li>
+        <li><a href="sermons.html"><span class="dot"></span>Sermons</a></li>
+        <li class="has-sub"><a href="ministries.html"><span class="dot"></span>Ministries</a>
+          <div class="sub"><a href="ministries.html">All Ministries</a><a href="missions.html">Missions</a></div></li>
+        <li><a href="events.html"><span class="dot"></span>Events</a></li>
+        <li><a href="prayer.html"><span class="dot"></span>Prayer</a></li>
+        <li><a href="contact.html"><span class="dot"></span>Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="give.html" class="btn btn-gold">Give Online</a>
+      <button type="button" class="btn btn-outline" data-open="watch"><span class="live-dot"></span>Watch Live</button>
+      <button type="button" class="btn btn-outline" data-open="listen">Listen on the Go</button>
+    </div>
+
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="about.html">About</a>
+  <a href="sermons.html">Sermons</a>
+  <a href="ministries.html">Ministries</a>
+  <a href="missions.html" class="sub-link">↳ Missions</a>
+  <a href="events.html">Events</a>
+  <a href="media.html">Media Centre</a>
+  <a href="resources.html">Resources</a>
+  <a href="testimonies.html">Testimonies</a>
+  <a href="prayer.html">Prayer Wall</a>
+  <a href="contact.html">Contact</a>
+  <a href="give.html" class="btn btn-gold">Give Online</a>
+  <button type="button" class="btn btn-outline" data-open="watch"><span class="live-dot"></span>Watch Live</button>
+  <button type="button" class="btn btn-outline" data-open="listen">Listen on the Go</button>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-scripture">A Welcome from the Lead Pastor</div>
+      <h1>Every road leads<br>somewhere. <em>Ours leads<br>to Him.</em></h1>
+      <p class="lede">Faithful Journey Church International is a family walking together toward spiritual maturity — proclaiming Christ, discipling believers, and carrying the Gospel to the nations. Wherever you are on the road, there's a place for you here.</p>
+      <div class="hero-actions">
+        <a href="#watch" class="btn btn-gold">Watch Latest Sermon</a>
+        <a href="#about" class="btn btn-outline">Plan Your Visit</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>Sun · 8:00 & 10:30 AM</strong>Sunday Worship Services</div>
+        <div><strong>Wed · 6:00 PM</strong>Midweek Prayer & Bible Study</div>
+        <div><strong>3 Campuses</strong>Nairobi · Mombasa · Kisumu</div>
+      </div>
+    </div>
+
+    <div class="hero-verse-card">
+      <p>He is the one we proclaim, admonishing and teaching everyone with all wisdom, so that we may present everyone fully mature in Christ.</p>
+      <cite>Colossians 1:28 · NIV</cite>
+    </div>
+  </div>
+
+  <svg class="hero-road" viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <path d="M0 70 C 300 20, 700 100, 1000 40 C 1200 5, 1350 55, 1440 30 L1440 90 L0 90 Z" fill="rgba(221,162,61,0.07)"/>
+    <path d="M0 70 C 300 20, 700 100, 1000 40 C 1200 5, 1350 55, 1440 30" stroke="rgba(221,162,61,0.35)" stroke-width="1.5" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+  </svg>
+</section>
+
+<!-- ===================== SERVICE STRIP ===================== -->
+<div class="strip">
+  <div class="wrap">
+    <span>📍 Nairobi · Mombasa · Kisumu</span>
+    <div class="divider"></div>
+    <span>🗓 Sundays 8:00 & 10:30 AM</span>
+    <div class="divider"></div>
+    <span>📖 Wednesdays 6:00 PM Bible Study</span>
+    <div class="divider"></div>
+    <span>📡 Livestreamed on YouTube & Facebook</span>
+  </div>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">Our Story</div>
+      <h2>A church built for<br>the whole journey.</h2>
+      <p>Faithful Journey Church International began as a handful of believers gathered in a living room, convinced that discipleship — not just attendance — was the point of church. That conviction hasn't changed. Today we're a growing family across three campuses, still committed to walking with people from their first visit to full spiritual maturity.</p>
+      <p>We believe the Gospel is for everyone, that Scripture is our final authority, and that the local church is God's chosen vehicle for making disciples of all nations.</p>
+      <ul class="belief-list">
+        <li>The authority and sufficiency of Scripture</li>
+        <li>Salvation by grace alone, through faith alone</li>
+        <li>The Great Commission as our shared mandate</li>
+        <li>The local church as family, not audience</li>
+      </ul>
+      <div style="margin-top:28px;"><a href="about.html" class="btn-line">Read our full Statement of Faith →</a></div>
+    </div>
+
+    <div class="pastor-card">
+      <div class="pastor-photo"></div>
+      <h4>Apostle Fidel &amp; Rev. Faraja Kyalo</h4>
+      <span class="role">Lead Pastors</span>
+      <p>Apostle Fidel and Rev. Faraja Kyalo lead Faithful Journey Church International, with Rev. Timothy Kyalo serving as Associate Pastor.</p>
+      <div style="margin-top:18px;"><a href="about.html#leadership" class="btn-line">Meet our leadership →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERMONS ===================== -->
+<section class="section dark" id="sermons">
+  <div class="wrap">
+    <div class="section-head on-dark">
+      <div class="eyebrow on-dark">Sermon Library</div>
+      <h2>Teaching that builds<br>toward maturity.</h2>
+      <p>Every message, searchable by speaker, scripture, series, or topic — with notes, audio, and discussion questions to take your growth further than Sunday.</p>
+    </div>
+
+    <div class="sermon-feature" id="watch">
+      <div class="sermon-media"><div class="play-btn"></div></div>
+      <div class="sermon-info">
+        <div class="eyebrow on-dark">Latest Message · Part 4 of 6</div>
+        <h3>Fully Mature: Wisdom for the Long Road</h3>
+        <div class="verse">Colossians 1:24–29 · Apostle Fidel Kyalo</div>
+        <p>What does it actually mean to present someone "fully mature in Christ"? This week we unpack Paul's model of discipleship — proclamation, admonishment, and patient teaching — and what it asks of every believer, not just pastors.</p>
+        <div class="sermon-links">
+          <a href="#">▶ Watch Video</a>
+          <a href="#">🎧 Listen to Audio</a>
+          <a href="#">📄 Download Notes (PDF)</a>
+          <a href="#">💬 Discussion Questions</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sermon-search">
+      <select><option>All Speakers</option><option>Apostle Fidel Kyalo</option><option>Rev. Faraja Kyalo</option><option>Guest Ministers</option></select>
+      <select><option>All Series</option><option>Colossians: Fully Mature</option><option>The Road Ahead</option><option>Foundations of Faith</option></select>
+      <select><option>All Topics</option><option>Faith</option><option>Discipleship</option><option>Prayer</option><option>Family</option></select>
+      <input type="text" placeholder="Search by scripture, e.g. 'Colossians 1'">
+      <a href="sermons.html" class="btn btn-gold" style="padding:10px 20px; font-size:13px;">Search Full Library</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MINISTRIES ===================== -->
+<section class="section" id="ministries">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Find Your Place</div>
+      <h2>Ministries for every<br>season of life.</h2>
+      <p>Growth happens in community. Whichever stage you're in, there's a ministry family ready to walk with you.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="min-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#a8592a" stroke-width="1.4"><circle cx="12" cy="8" r="3.4"/><path d="M5 21c0-4 3-6.5 7-6.5S19 17 19 21"/></svg>
+        <h4>Children's Ministry</h4>
+        <p>Age-appropriate Bible teaching, worship, and secure check-in for kids from nursery through grade 6.</p>
+        <a href="ministry-children.html" class="btn-line">Learn More →</a>
+      </div>
+      <div class="min-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#a8592a" stroke-width="1.4"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-6h6v6"/></svg>
+        <h4>Youth & Teens</h4>
+        <p>Friday night gatherings, mentorship, and camps that help teenagers own their faith for themselves.</p>
+        <a href="ministry-youth.html" class="btn-line">Learn More →</a>
+      </div>
+      <div class="min-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#a8592a" stroke-width="1.4"><path d="M9 18V6l10 6-10 6Z"/></svg>
+        <h4>Worship Ministry</h4>
+        <p>Musicians, vocalists, and production volunteers leading the congregation into the presence of God.</p>
+        <a href="ministry-worship.html" class="btn-line">Learn More →</a>
+      </div>
+      <div class="min-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#a8592a" stroke-width="1.4"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>
+        <h4>Missions & Evangelism</h4>
+        <p>Local outreach and cross-cultural mission trips carrying the Gospel to unreached communities.</p>
+        <a href="missions.html" class="btn-line">Learn More →</a>
+      </div>
+      <div class="min-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#a8592a" stroke-width="1.4"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.4-9.5 9-9.5 9Z"/></svg>
+        <h4>Counseling Ministry</h4>
+        <p>Confidential, biblically-grounded counseling for individuals, couples, and families.</p>
+        <a href="ministry-counseling.html" class="btn-line">Learn More →</a>
+      </div>
+      <div class="min-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#a8592a" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        <h4>Hospitality & Ushering</h4>
+        <p>The team behind every warm welcome, from parking to first-time guest follow-up.</p>
+        <a href="ministry-hospitality.html" class="btn-line">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVENTS ===================== -->
+<section class="section" style="background:var(--parchment-dim);" id="events">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What's Ahead</div>
+      <h2>Upcoming events.</h2>
+      <p>RSVP online and check in by QR code when you arrive — no paperwork needed.</p>
+    </div>
+
+    <div class="events-list">
+      <div class="event-row">
+        <div class="event-date"><div class="d">09</div><div class="m">Aug</div></div>
+        <div class="event-info"><h4>Fully Mature Conference 2026</h4><p>A three-day leadership and discipleship conference · Main Campus, Nairobi</p></div>
+        <a href="events.html" class="btn btn-gold" style="padding:10px 18px; font-size:13px;">Register</a>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="d">16</div><div class="m">Aug</div></div>
+        <div class="event-info"><h4>Community Crusade — Kisumu</h4><p>An evening of outreach, worship, and the Gospel · Kisumu Grounds</p></div>
+        <a href="events.html" class="btn btn-gold" style="padding:10px 18px; font-size:13px;">Register</a>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="d">23</div><div class="m">Aug</div></div>
+        <div class="event-info"><h4>New Members Class</h4><p>Learn our story, beliefs, and how to get plugged in · Fellowship Hall</p></div>
+        <a href="events.html" class="btn btn-gold" style="padding:10px 18px; font-size:13px;">Register</a>
+      </div>
+      <div class="event-row">
+        <div class="event-date"><div class="d">30</div><div class="m">Aug</div></div>
+        <div class="event-info"><h4>Leadership Training Intensive</h4><p>Equipping cell group and ministry leaders · Main Campus, Nairobi</p></div>
+        <a href="events.html" class="btn btn-gold" style="padding:10px 18px; font-size:13px;">Register</a>
+      </div>
+    </div>
+    <div style="margin-top:30px;"><a href="events.html" class="btn-line">View Full Event Calendar →</a></div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIES ===================== -->
+<section class="section" id="testimonies">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Changed Lives</div>
+      <h2>Stories of God's faithfulness.</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <p>"I walked in during my lowest season and found a family, not a crowd. Two years later I'm leading the very cell group that once carried me."</p>
+        <div class="who"><div class="avatar"></div><span>Esther M. — Member since 2023</span></div>
+      </div>
+      <div class="test-card">
+        <p>"The counseling ministry saved our marriage. They didn't just give advice — they walked with us for months, pointing us back to Scripture."</p>
+        <div class="who"><div class="avatar"></div><span>David & Faith K.</span></div>
+      </div>
+      <div class="test-card">
+        <p>"I gave my life to Christ at the Kisumu crusade. A year later I was baptized, and now I serve on the very outreach team that reached me."</p>
+        <div class="who"><div class="avatar"></div><span>Brian O. — Missions Team</span></div>
+      </div>
+    </div>
+    <div style="margin-top:30px;"><a href="testimonies.html#share" class="btn-line">Share Your Testimony →</a></div>
+  </div>
+</section>
+
+<!-- ===================== GIVE ===================== -->
+<section class="section dark" id="give">
+  <div class="wrap give-wrap">
+    <div>
+      <div class="eyebrow on-dark">Give Online</div>
+      <h2 style="color:#fff;">Sowing into the<br>work of the Kingdom.</h2>
+      <p style="color:rgba(255,253,248,0.72); margin-top:16px; line-height:1.65;">Every gift — tithe, offering, or seed toward missions — advances the Gospel here and beyond. Give with confidence through secure, encrypted payment channels, with a digital receipt sent automatically.</p>
+      <div class="pay-methods">
+        <span>M-Pesa</span><span>Bank Transfer</span><span>Visa / Mastercard</span><span>Recurring Giving</span>
+      </div>
+      <a href="give.html" class="btn btn-gold" style="margin-top:30px;">Give Now</a>
+    </div>
+    <div class="give-options">
+      <div class="give-opt">Tithes</div>
+      <div class="give-opt">Offerings</div>
+      <div class="give-opt">Missions</div>
+      <div class="give-opt">Building Project</div>
+      <div class="give-opt">Benevolence</div>
+      <div class="give-opt">Thanksgiving</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRAYER WALL ===================== -->
+<section class="section" id="prayer">
+  <div class="wrap prayer-wrap">
+    <div>
+      <div class="eyebrow">Prayer Wall</div>
+      <h2 style="margin-top:14px;">We'll carry this<br>with you.</h2>
+      <p style="color:var(--ink-soft); margin:16px 0 30px; line-height:1.65;">Submit a request for our prayer team, or mark it confidential if you'd rather it stay between you, our pastors, and God.</p>
+      <form class="prayer-form" data-form="prayer">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Email (optional)">
+        <textarea placeholder="Share your prayer request..." required></textarea>
+        <label><input type="checkbox" style="width:auto;"> Keep this request confidential</label>
+        <button type="submit" class="btn btn-gold" style="justify-self:start; width:fit-content;">Submit Prayer Request</button>
+      </form>
+    </div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:20px;">Recently Answered</div>
+      <div class="prayer-card"><p>"Prayed for months over my father's health — he was discharged from the hospital this week. God is faithful!"</p><div class="meta">Answered · Healing</div></div>
+      <div class="prayer-card"><p>"Asked the church to stand with me over a job search. I start a new role on Monday. Thank you for praying."</p><div class="meta">Answered · Provision</div></div>
+      <div class="prayer-card"><p>"My daughter gave her life to Christ after years of prayer. Nothing is impossible with God."</p><div class="meta">Answered · Salvation</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<div class="newsletter">
+  <div class="wrap nl-inner">
+    <h3>Stay close to what God is doing here — get weekly updates in your inbox.</h3>
+    <form class="nl-form" data-form="newsletter">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== FOOTER / CONTACT ===================== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-text">Faithful Journey<span>Church International</span></div>
+        <p>Journeying with Christ — proclaiming Him, discipling believers, and advancing the Kingdom through every generation.</p>
+        <div style="margin-top:20px; font-size:13.5px; line-height:1.9;">
+          📍 Faith Avenue, Nairobi, Kenya<br>
+          📞 +254 700 000 000<br>
+          ✉️ hello@faithfuljourney.church<br>
+          💬 WhatsApp: +254 700 000 001
+        </div>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="sermons.html">Sermons</a></li>
+          <li><a href="ministries.html">Ministries</a></li>
+          <li><a href="missions.html">↳ Missions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="prayer.html">Prayer Wall</a></li>
+          <li><a href="testimonies.html">Testimonies</a></li>
+          <li><a href="give.html">Give Online</a></li>
+          <li><a href="media.html">Media Centre</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Service Times</h5>
+        <ul>
+          <li>Sunday · 8:00 & 10:30 AM</li>
+          <li>Wednesday · 6:00 PM Bible Study</li>
+          <li>Friday · 6:30 PM Youth Night</li>
+          <li>First Saturdays · Prayer Vigil</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Faithful Journey Church International. All rights reserved.</span>
+      <span>Facebook · Instagram · YouTube · TikTok</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('mobileToggle');
+  const menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => menu.classList.toggle('open'));
+  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+</script>
+
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

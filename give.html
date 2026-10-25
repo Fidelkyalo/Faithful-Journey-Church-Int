@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Give Online | Faithful Journey Church International</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
+        <path d="M16 2 L16 30" stroke="#dda23d" stroke-width="1.4"/>
+        <path d="M4 24 Q16 10 28 24" stroke="#f8f3e7" stroke-width="1.6" fill="none"/>
+        <circle cx="16" cy="9" r="3.2" fill="#dda23d"/>
+      </svg>
+      <span class="brand-text">Faithful Journey<span>Church International</span></span>
+    </a>
+    <nav class="path-nav">
+      <svg viewBox="0 0 100 2" preserveAspectRatio="none"><line x1="0" y1="1" x2="100" y2="1" stroke="rgba(255,253,248,0.14)" stroke-width="1"/></svg>
+      <ul>
+        <li><a href="about.html"><span class="dot"></span>About</a></li>
+        <li><a href="sermons.html"><span class="dot"></span>Sermons</a></li>
+        <li class="has-sub"><a href="ministries.html"><span class="dot"></span>Ministries</a>
+          <div class="sub"><a href="ministries.html">All Ministries</a><a href="missions.html">Missions</a></div></li>
+        <li><a href="events.html"><span class="dot"></span>Events</a></li>
+        <li><a href="prayer.html"><span class="dot"></span>Prayer</a></li>
+        <li><a href="contact.html"><span class="dot"></span>Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="give.html" class="btn btn-gold">Give Online</a>
+      <button type="button" class="btn btn-outline" data-open="watch"><span class="live-dot"></span>Watch Live</button>
+      <button type="button" class="btn btn-outline" data-open="listen">Listen on the Go</button>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="about.html">About</a>
+  <a href="sermons.html">Sermons</a>
+  <a href="ministries.html">Ministries</a>
+  <a href="missions.html" class="sub-link">↳ Missions</a>
+  <a href="events.html">Events</a>
+  <a href="media.html">Media Centre</a>
+  <a href="resources.html">Resources</a>
+  <a href="testimonies.html">Testimonies</a>
+  <a href="prayer.html">Prayer Wall</a>
+  <a href="contact.html">Contact</a>
+  <a href="give.html" class="btn btn-gold">Give Online</a>
+  <button type="button" class="btn btn-outline" data-open="watch"><span class="live-dot"></span>Watch Live</button>
+  <button type="button" class="btn btn-outline" data-open="listen">Listen on the Go</button>
+</div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Give Online</div>
+    <h1>Sowing into the<br>work of the Kingdom.</h1>
+    <p class="lede">Every gift advances the Gospel here and beyond. Give securely in a few steps, and receive a digital receipt by email.</p>
+  </div>
+  <svg class="page-hero-road" viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0 40 C 400 10, 900 60, 1440 20" stroke="rgba(221,162,61,0.35)" stroke-width="1.5" fill="none" stroke-dasharray="2 10"/>
+  </svg>
+</section>
+
+<section class="section" style="padding-top:40px;">
+  <div class="wrap">
+    <div class="give-steps">
+      <span class="on"><span class="n">1</span> Amount</span>
+      <span><span class="n">2</span> Fund</span>
+      <span><span class="n">3</span> Payment</span>
+      <span><span class="n">4</span> Confirm</span>
+    </div>
+
+    <div class="give-form-card">
+      <form data-form="donation">
+        <input type="text" placeholder="Your full name" required style="width:100%; padding:14px 16px; border:1px solid var(--paper-line); border-radius:2px; margin-bottom:12px;"><input type="email" placeholder="Your email (for your receipt)" required style="width:100%; padding:14px 16px; border:1px solid var(--paper-line); border-radius:2px; margin-bottom:12px;"><div class="eyebrow">Step 1 · Choose Amount</div>
+        <div class="amount-row">
+          <button type="button" class="amt active" onclick="setAmt(this,1000)">KES 1,000</button>
+          <button type="button" class="amt" onclick="setAmt(this,2500)">KES 2,500</button>
+          <button type="button" class="amt" onclick="setAmt(this,5000)">KES 5,000</button>
+          <button type="button" class="amt" onclick="setAmt(this,10000)">KES 10,000</button>
+        </div>
+        <input type="number" id="customAmt" placeholder="Or enter a custom amount (KES)" style="width:100%; padding:14px 16px; border:1px solid var(--paper-line); border-radius:2px; margin-bottom:26px;">
+
+        <div class="eyebrow">Step 2 · Choose Fund</div>
+        <div class="fund-row">
+          <label><input type="radio" name="fund" checked> Tithes</label>
+          <label><input type="radio" name="fund"> Offerings</label>
+          <label><input type="radio" name="fund"> Missions</label>
+          <label><input type="radio" name="fund"> Building Project</label>
+          <label><input type="radio" name="fund"> Benevolence</label>
+          <label><input type="radio" name="fund"> Thanksgiving</label>
+        </div>
+
+        <div class="eyebrow">Step 3 · Payment Method</div>
+        <div class="pay-tabs">
+          <button type="button" class="pt active" onclick="setPay(this)">M-Pesa</button>
+          <button type="button" class="pt" onclick="setPay(this)">Card</button>
+          <button type="button" class="pt" onclick="setPay(this)">Bank Transfer</button>
+        </div>
+        <input type="tel" placeholder="M-Pesa phone number, e.g. 07XX XXX XXX" style="width:100%; padding:14px 16px; border:1px solid var(--paper-line); border-radius:2px; margin-bottom:20px;">
+
+        <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink-soft); margin-bottom:24px;">
+          <input type="checkbox" style="width:auto;"> Make this a recurring monthly gift
+        </label>
+
+        <div class="eyebrow" style="margin-bottom:14px;">Step 4 · Confirm</div>
+        <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center; padding:16px;">Give <span id="amtLabel">KES 1,000</span> Now</button>
+        <p style="font-size:12px; color:var(--ink-soft); text-align:center; margin-top:14px;">🔒 Your gift is recorded securely; our team will follow up to confirm payment.</p>
+      </form>
+
+      <div id="giveDone" style="display:none; text-align:center; padding:20px 0;">
+        <div style="font-size:40px; margin-bottom:16px;">🙏</div>
+        <h3 style="font-size:24px; margin-bottom:10px;">Thank you for your generosity.</h3>
+        <p style="color:var(--ink-soft); margin-bottom:26px;">Your gift has been recorded. Our finance team will confirm it and send your receipt.</p>
+        <a href="index.html" class="btn btn-gold">Return Home</a>
+      </div>
+    </div>
+
+    <script>
+      function setAmt(btn, val){
+        document.querySelectorAll('.amt').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('customAmt').value = '';
+        document.getElementById('amtLabel').textContent = 'KES ' + val.toLocaleString();
+      }
+      function setPay(btn){
+        document.querySelectorAll('.pt').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.getElementById('customAmt').addEventListener('input', function(){
+        document.querySelectorAll('.amt').forEach(b => b.classList.remove('active'));
+        document.getElementById('amtLabel').textContent = 'KES ' + (this.value || 0);
+      });
+    </script>
+  </div>
+</section>
+
+<section class="section" style="background:var(--parchment-dim);">
+  <div class="wrap" style="text-align:center; max-width:600px; margin:0 auto;">
+    <div class="eyebrow" style="justify-content:center;">Other Ways to Give</div>
+    <h2 style="margin:14px 0 20px; font-size:24px;">Bank & Paybill Details</h2>
+    <p style="color:var(--ink-soft); font-size:14px; line-height:1.8;">
+      M-Pesa Paybill: <strong>888 100</strong> · Account: Your Name<br>
+      Bank: Faithful Bank Kenya · Account: 0123 4567 8901<br>
+      For wire transfers or large gifts, contact <a href="mailto:giving@faithfuljourney.church" style="color:var(--rust);">giving@faithfuljourney.church</a>
+    </p>
+  </div>
+</section>
+<div class="newsletter">
+  <div class="wrap nl-inner">
+    <h3>Stay close to what God is doing here — get weekly updates in your inbox.</h3>
+    <form class="nl-form" data-form="newsletter">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-text">Faithful Journey<span>Church International</span></div>
+        <p>Journeying with Christ — proclaiming Him, discipling believers, and advancing the Kingdom through every generation.</p>
+        <div style="margin-top:20px; font-size:13.5px; line-height:1.9;">
+          📍 Faith Avenue, Nairobi, Kenya<br>
+          📞 +254 700 000 000<br>
+          ✉️ hello@faithfuljourney.church<br>
+          💬 WhatsApp: +254 700 000 001
+        </div>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="sermons.html">Sermons</a></li>
+          <li><a href="ministries.html">Ministries</a></li>
+          <li><a href="missions.html">↳ Missions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="prayer.html">Prayer Wall</a></li>
+          <li><a href="testimonies.html">Testimonies</a></li>
+          <li><a href="give.html">Give Online</a></li>
+          <li><a href="media.html">Media Centre</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Service Times</h5>
+        <ul>
+          <li>Sunday · 8:00 & 10:30 AM</li>
+          <li>Wednesday · 6:00 PM Bible Study</li>
+          <li>Friday · 6:30 PM Youth Night</li>
+          <li>First Saturdays · Prayer Vigil</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Faithful Journey Church International. All rights reserved.</span>
+      <span>Facebook · Instagram · YouTube · TikTok</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('mobileToggle');
+  const menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => menu.classList.toggle('open'));
+  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  document.querySelectorAll('[data-photo]').forEach(function(el){var i=new Image();i.onload=function(){el.style.backgroundImage="url('"+el.dataset.photo+"')";el.classList.add('has-photo');};i.src=el.dataset.photo;});
+</script>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
