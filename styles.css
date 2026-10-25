@@ -634,11 +634,19 @@
 .path-nav ul{gap:22px;}
 @media (max-width:1180px){.path-nav{display:none;}.mobile-toggle{display:block;}}
 .mobile-menu .btn{margin-top:0;}
-.fj-modal{position:fixed;inset:0;z-index:300;background:rgba(10,14,30,.72);display:flex;align-items:center;justify-content:center;padding:20px;}
-.fj-box{background:var(--surface,#fffdf8);color:var(--ink);max-width:420px;width:100%;padding:30px;border-radius:2px;position:relative;}
-.fj-box h3{font-size:24px;margin-bottom:6px;}
-.fj-box p{color:var(--ink-soft);font-size:14px;margin-bottom:12px;}
-.fj-opt{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--paper-line);margin-top:10px;border-radius:2px;font-weight:600;}
+.fj-modal{position:fixed;inset:0;z-index:300;background:rgba(5,8,20,.85);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;}
+.fj-box{background:var(--indigo-deep);border:1px solid rgba(255,253,248,0.12);color:var(--ink);max-width:440px;width:100%;padding:36px 32px 32px;border-radius:2px;position:relative;box-shadow:0 32px 80px -20px rgba(0,0,0,0.7);}
+.fj-box h3{font-size:26px;margin-bottom:8px;color:var(--white);}
+.fj-box p{color:var(--ink-soft);font-size:14.5px;margin-bottom:20px;line-height:1.55;}
+.fj-x{position:absolute;top:16px;right:18px;background:none;border:none;color:rgba(255,253,248,0.5);font-size:22px;cursor:pointer;line-height:1;padding:4px 8px;border-radius:2px;}
+.fj-x:hover{color:var(--white);background:rgba(255,253,248,0.08);}
+.fj-opt{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border:1px solid var(--paper-line);margin-top:10px;border-radius:2px;font-weight:600;font-size:15px;background:rgba(255,253,248,0.03);color:var(--ink);transition:border-color .18s,background .18s,color .18s;}
+a.fj-opt{text-decoration:none;}
+a.fj-opt:hover{border-color:var(--gold);background:rgba(221,162,61,0.08);color:var(--gold);}
+a.fj-opt span{font-size:18px;opacity:0.6;}
+a.fj-opt:hover span{opacity:1;}
+.fj-opt.off{opacity:0.45;cursor:default;}
+.fj-opt.off span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;}.fj-opt{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--paper-line);margin-top:10px;border-radius:2px;font-weight:600;}
 a.fj-opt:hover{border-color:var(--rust);color:var(--rust);}
 .fj-opt.off{opacity:.5;font-weight:500;}
 .fj-opt.off span{font-size:12px;}
