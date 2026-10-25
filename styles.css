@@ -1,14 +1,14 @@
 :root{
-    --ink:#12162a;
+    --ink:#e8eaf2;
     --indigo:#1b2647;
-    --indigo-deep:#0f1428;
+    --indigo-deep:#0d1021;
     --gold:#dda23d;
     --gold-soft:#f0cf95;
-    --rust:#a8592a;
-    --parchment:#f8f3e7;
-    --parchment-dim:#efe6d2;
-    --paper-line:#e2d6b8;
-    --ink-soft:#4d5476;
+    --rust:#e07a45;
+    --parchment:#0d1021;
+    --parchment-dim:#111528;
+    --paper-line:#1e2540;
+    --ink-soft:#9aa3c2;
     --white:#fffdf8;
     --max:1180px;
   }

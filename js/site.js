@@ -11,16 +11,16 @@ function openModal(k){const o=OPT[k],m=document.createElement('div');m.className
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();openModal(b.dataset.open)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('.fj-modal');if(m)m.remove()}});
 
-const val=(f,s)=>{const e=$(s,f);return e?e.value.trim():''},T=s=>(s||'').replace(/^[^—]*— /,'');
+const val=(f,s)=>{const e=$(s,f);return e?e.value.trim():''},T=s=>(s||'').replace(/^[^-]*- /,'');
 function build(k,v,f){const base={name:v.name,email:v.email};
  const tok=Math.random().toString(36).slice(2,10).toUpperCase();
  return({
  newsletter:['newsletter_subscribers',{email:v.email},'Thanks for subscribing!'],
- contact:['contact_messages',{...base,phone:v.phone,subject:v.sel[0],message:v.msg},'Thank you — we’ll reply within 1–2 business days.'],
+ contact:['contact_messages',{...base,phone:v.phone,subject:v.sel[0],message:v.msg},'Thank you - we’ll reply within 1–2 business days.'],
  message:['contact_messages',{...base,subject:'Message for '+((($('.lead-name')||$('#ld-name'))||{}).textContent||'a leader'),message:v.msg},'Your message has been sent.'],
  prayer:['prayer_requests',{name:v.name,email:v.email||null,category:T(v.sel[0])||null,content:v.msg,confidential:v.chk},'Your prayer request has been received.'],
- testimony:['testimonies',{name:v.name,category:T(v.sel[0]),format:T(v.sel[1]),content:v.msg,public_ok:v.chk},'Thank you for sharing — our team will review it.'],
- ministry_join:['ministry_signups',{ministry_slug:(($('[data-slug]')||{dataset:{}}).dataset.slug)||null,...base,phone:v.phone,involvement:v.sel[0]},'Thank you — the ministry will be in touch.'],
+ testimony:['testimonies',{name:v.name,category:T(v.sel[0]),format:T(v.sel[1]),content:v.msg,public_ok:v.chk},'Thank you for sharing - our team will review it.'],
+ ministry_join:['ministry_signups',{ministry_slug:(($('[data-slug]')||{dataset:{}}).dataset.slug)||null,...base,phone:v.phone,involvement:v.sel[0]},'Thank you - the ministry will be in touch.'],
  rsvp:['event_registrations',{event_title:v.sel[0],...base,volunteer:v.chk,checkin_token:tok},'You’re registered! Your check-in code: '+tok],
  donation:['donations',{donor_name:v.name,donor_email:v.email,amount_kes:parseInt(($('#amtLabel')||{textContent:''}).textContent.replace(/\D/g,''))||0,fund:(($('input[name=fund]:checked',f)||{}).parentNode||{textContent:''}).textContent.trim(),method:(($('.pt.active',f)||{}).textContent)||'',phone:v.phone,recurring:v.chk},'']
  })[k]}
