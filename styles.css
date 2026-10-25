@@ -416,9 +416,44 @@
 /* ===== Ministry detail ===== */
 .min-detail{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; background:var(--card-bg); border:1px solid var(--paper-line); padding:44px; border-radius:2px;}
 .min-detail h3{font-size:28px; margin-bottom:10px;}
-.min-detail .obj-list{list-style:none; display:grid; gap:10px; margin:18px 0;}
-.min-detail .obj-list li{display:flex; gap:10px; font-size:14px; color:var(--ink);}
-.min-detail .obj-list li::before{content:"→"; color:var(--rust);}
+
+/* Objectives - numbered accent cards */
+.min-detail .obj-list{
+  list-style:none; display:grid; gap:10px; margin:14px 0 28px; counter-reset:obj-counter;
+}
+.min-detail .obj-list li{
+  display:flex; align-items:flex-start; gap:14px;
+  background:rgba(221,162,61,0.07);
+  border:1px solid rgba(221,162,61,0.18);
+  border-left:3px solid var(--gold);
+  padding:13px 16px; border-radius:2px;
+  font-size:14px; color:var(--ink); line-height:1.5;
+  counter-increment:obj-counter;
+}
+.min-detail .obj-list li::before{
+  content:counter(obj-counter, decimal-leading-zero);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; font-weight:500;
+  color:var(--gold); letter-spacing:0.04em;
+  flex-shrink:0; margin-top:2px; min-width:22px;
+}
+
+/* What We Do - pill/activity chips */
+.min-detail .obj-list.activities{
+  display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; counter-reset:none;
+}
+.min-detail .obj-list.activities li{
+  display:inline-flex; align-items:center; gap:7px;
+  background:var(--indigo-deep);
+  border:1px solid var(--paper-line);
+  padding:9px 16px; border-radius:20px;
+  font-size:13px; color:var(--ink-soft); line-height:1;
+  counter-increment:none;
+}
+.min-detail .obj-list.activities li::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:var(--rust); flex-shrink:0; min-width:6px;
+}
 .gallery-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:20px;}
 .gallery-strip div{aspect-ratio:1; background:linear-gradient(135deg,#dcd0ae,#b5a077); border-radius:2px;}
 .join-form{display:grid; gap:12px; background:var(--parchment-dim); padding:26px; border-radius:2px;}
