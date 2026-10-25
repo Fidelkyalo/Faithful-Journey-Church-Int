@@ -595,19 +595,6 @@
   .book-row, .video-row, .res-grid, .test-masonry, .photo-grid, .amount-row{grid-template-columns:1fr 1fr;}
 }
 
-/* ===== Ministries dropdown (Missions lives under Ministries) ===== */
-.path-nav li.has-sub{position:relative;}
-.path-nav .sub{
-  display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%);
-  background:var(--indigo-deep); border:1px solid rgba(255,253,248,0.12);
-  padding:8px; min-width:170px; flex-direction:column; z-index:20;
-  box-shadow:0 20px 40px -20px rgba(0,0,0,0.6);
-}
-.path-nav li.has-sub:hover .sub, .path-nav li.has-sub:focus-within .sub{display:flex;}
-.path-nav .sub a{flex-direction:row; align-items:flex-start; gap:0; padding:10px 14px; font-size:13px; white-space:nowrap;}
-.path-nav .sub a:hover{background:rgba(255,253,248,0.07); color:var(--gold-soft);}
-.mobile-menu a.sub-link{font-size:19px; padding-left:18px; opacity:0.8;}
-
 /* ===== Ministry page: pastor leads ===== */
 .page-hero.compact{padding:120px 0 36px;}
 .page-hero.compact h1{font-size:clamp(28px,3.6vw,40px);}
