@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Testimonies | Faithful Journey Church International</title>
+<title>Prayer Wall | Faithful Journey Church International</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -32,7 +32,7 @@
     </nav>
     <div class="nav-cta">
       <a href="membership.html" class="btn btn-gold">Become a Member</a>
-      <a href="give.html" class="btn btn-outline" style="border-color:var(--gold);color:var(--gold);">Give Online</a>
+  <a href="give.html" class="btn btn-outline" style="border-color:var(--gold-soft);color:var(--gold-soft);">Give Online</a>
       <button type="button" class="btn btn-outline" data-open="watch"><span class="live-dot"></span>Watch Live</button>
       <button type="button" class="btn btn-outline" data-open="listen">Listen on the Go</button>
     </div>
@@ -52,50 +52,76 @@
   <a href="prayer.html">Prayer Wall</a>
   <a href="contact.html">Contact</a>
   <a href="membership.html" class="btn btn-gold">Become a Member</a>
-      <a href="give.html" class="btn btn-outline" style="border-color:var(--gold);color:var(--gold);">Give Online</a>
+  <a href="give.html" class="btn btn-outline" style="border-color:var(--gold-soft);color:var(--gold-soft);">Give Online</a>
   <button type="button" class="btn btn-outline" data-open="watch"><span class="live-dot"></span>Watch Live</button>
   <button type="button" class="btn btn-outline" data-open="listen">Listen on the Go</button>
 </div>
 
 <section class="page-hero">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">Home</a> / Testimonies</div>
-    <h1>Stories of<br>God's faithfulness.</h1>
-    <p class="lede">Real accounts from our church family - salvation, healing, restored marriages, and answered prayer.</p>
+    <div class="crumb"><a href="index.html">Home</a> / Prayer Wall</div>
+    <h1>We'll carry this<br>with you.</h1>
+    <p class="lede">Submit a request for our prayer team, or scroll the wall below and stand with someone else on the journey.</p>
   </div>
   <svg class="page-hero-road" viewBox="0 0 1440 60" preserveAspectRatio="none">
     <path d="M0 40 C 400 10, 900 60, 1440 20" stroke="rgba(221,162,61,0.35)" stroke-width="1.5" fill="none" stroke-dasharray="2 10"/>
   </svg>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="test-filter">
-      <button class="active">All</button><button>Salvation</button><button>Healing</button><button>Marriage & Family</button><button>Provision</button><button>Community</button>
-    </div>
-    <div class="test-masonry"><div class="test-card"><span class="fmt">Written · Community</span><p>"I walked in during my lowest season and found a family, not a crowd. Two years later I'm leading the very cell group that once carried me."</p><div class="who"><div class="avatar"></div><span>Esther M. - Member since 2023</span></div></div><div class="test-card"><span class="fmt">Video · Salvation</span><div class="test-video-thumb"><div class="mini-play"></div></div><p style="font-family:'Inter',sans-serif; font-style:normal; font-size:15px;">From Addiction to Freedom</p><div class="who"><div class="avatar"></div><span>David K.</span></div></div><div class="test-card"><span class="fmt">Written · Marriage & Family</span><p>"The counseling ministry saved our marriage. They didn't just give advice - they walked with us for months, pointing us back to Scripture."</p><div class="who"><div class="avatar"></div><span>David & Faith K.</span></div></div><div class="test-card"><span class="fmt">Written · Salvation</span><p>"I gave my life to Christ at an outreach crusade. A year later I was baptized, and now I serve on the very outreach team that reached me."</p><div class="who"><div class="avatar"></div><span>Brian O. - Missions Team</span></div></div><div class="test-card"><span class="fmt">Video · Healing</span><div class="test-video-thumb"><div class="mini-play"></div></div><p style="font-family:'Inter',sans-serif; font-style:normal; font-size:15px;">Healed and Whole</p><div class="who"><div class="avatar"></div><span>Mary N.</span></div></div><div class="test-card"><span class="fmt">Written · Healing</span><p>"Prayed for months over my father's health through the Prayer Wall - he was discharged from the hospital this week. God is faithful!"</p><div class="who"><div class="avatar"></div><span>Anonymous</span></div></div><div class="test-card"><span class="fmt">Written · Provision</span><p>"Losing my job felt like the end. This church stood with me in prayer and practical support until I found new work. I start Monday."</p><div class="who"><div class="avatar"></div><span>James T.</span></div></div><div class="test-card"><span class="fmt">Video · Marriage & Family</span><div class="test-video-thumb"><div class="mini-play"></div></div><p style="font-family:'Inter',sans-serif; font-style:normal; font-size:15px;">Restored Family</p><div class="who"><div class="avatar"></div><span>The Ochieng Family</span></div></div><div class="test-card"><span class="fmt">Written · Salvation</span><p>"My daughter gave her life to Christ after years of prayer. Nothing is impossible with God."</p><div class="who"><div class="avatar"></div><span>Grace W.</span></div></div></div>
+<section class="section" style="padding-top:0;">
+  <div class="wrap prayer-wrap">
+    <div>
+      <div class="eyebrow">Submit a Request</div>
+      <form class="prayer-form" style="margin-top:16px;" data-form="prayer">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Email (optional)">
+        <select style="padding:14px 16px; border:1px solid var(--paper-line); border-radius:2px; font-family:'Inter',sans-serif;">
+          <option>Category - Healing</option><option>Category - Family</option><option>Category - Provision</option><option>Category - Salvation</option><option>Category - Guidance</option>
+        </select>
+        <textarea placeholder="Share your prayer request..." required></textarea>
+        <label><input type="checkbox" id="confBox" style="width:auto;"> Keep this request confidential (only pastors will see it)</label>
+        <button type="submit" class="btn btn-gold" style="justify-self:start; width:fit-content;">Submit Prayer Request</button>
+      </form>
 
-    <div style="text-align:center; margin-top:56px; background:var(--parchment-dim); padding:44px; border-radius:2px;">
-      <div class="eyebrow" style="justify-content:center;">Your Turn</div>
-      <h2 style="margin-top:12px; font-size:26px;">Has God done something in your life?</h2>
-      <p style="color:var(--ink-soft); max-width:480px; margin:14px auto 24px;">Share your story - written, audio, or video - and encourage someone else on the journey.</p>
-      <a href="#share" class="btn btn-gold">Share Your Testimony</a>
+      <div style="margin-top:40px; background:var(--parchment-dim); padding:24px; border-radius:2px;">
+        <div class="eyebrow" style="margin-bottom:12px;">A Testimony to Share?</div>
+        <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:14px;">If God has answered a prayer, we'd love to celebrate it with you.</p>
+        <a href="testimonies.html#share" class="btn-line">Share an Answered Prayer →</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="eyebrow" style="margin-bottom:20px;">Pray for Others</div>
+      <div class="pray-feed" id="prayFeed"></div>
     </div>
   </div>
 </section>
 
-<section class="section" style="background:var(--parchment-dim); padding-top:0;" id="share">
-  <div class="wrap" style="max-width:640px;">
-    <form class="contact-form" data-form="testimony">
-      <input type="text" placeholder="Your name" required>
-      <select><option>Category - Salvation</option><option>Category - Healing</option><option>Category - Marriage & Family</option><option>Category - Provision</option><option>Category - Community</option></select>
-      <select><option>Format - Written</option><option>Format - Audio</option><option>Format - Video link</option></select>
-      <textarea placeholder="Tell us your story..." required></textarea>
-      <label style="font-size:12.5px; color:var(--ink-soft); display:flex; gap:8px; align-items:center;"><input type="checkbox" style="width:auto;"> I'm comfortable being featured publicly</label>
-      <button type="submit" class="btn btn-gold" style="width:fit-content;">Submit Testimony</button>
-    </form>
-  </div>
-</section>
+<script>
+  const requests = [
+    {text:"Please pray for my father's recovery after surgery this week.", meta:"Healing · 2 hours ago", n:34},
+    {text:"Asking for wisdom as I make a major career decision this month.", meta:"Guidance · 5 hours ago", n:21},
+    {text:"Pray for my marriage - we're walking through a hard season right now.", meta:"Family · Yesterday", n:58},
+    {text:"Confidential request shared with our pastoral team only.", meta:"Confidential · Yesterday", n:12, conf:true},
+    {text:"My son is preparing for his final exams - praying for peace and clarity.", meta:"Family · 2 days ago", n:44},
+    {text:"Believing God for provision as I search for a new job.", meta:"Provision · 3 days ago", n:67},
+    {text:"Praying for my sister to know Christ - she's been distant from faith for years.", meta:"Salvation · 4 days ago", n:89},
+    {text:"Grateful for prayer over my health scare last month - still asking for full healing.", meta:"Healing · 5 days ago", n:52},
+  ];
+  const feed = document.getElementById('prayFeed');
+  feed.innerHTML = requests.map(r => `
+    <div class="pray-card">
+      <div>
+        <p>${r.text}</p>
+        <div class="meta ${r.conf ? 'confidential-tag' : ''}" style="${r.conf ? 'display:inline-block; padding:3px 8px; border-radius:3px;' : ''}">${r.meta}</div>
+      </div>
+      <button class="pray-btn" onclick="this.querySelector('strong').textContent = parseInt(this.querySelector('strong').textContent)+1; this.disabled=true;">
+        <strong>${r.n}</strong>
+        🙏 Prayed
+      </button>
+    </div>
+  `).join('');
+</script>
 <div class="newsletter">
   <div class="wrap nl-inner">
     <h3>Stay close to what God is doing here - get weekly updates in your inbox.</h3>
