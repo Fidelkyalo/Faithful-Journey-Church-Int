@@ -329,7 +329,7 @@ async function report(){
   <div class="chart-grid">
     <div class="chart-box"><h4>Monthly Activity (last 6 months)</h4><canvas id="ch-trend"></canvas></div>
     <div class="chart-box"><h4>Prayer Request Categories</h4><canvas id="ch-prayer"></canvas></div>
-    <div class="chart-box"><h4>Ministry Sign-ups</h4><canvas id="ch-ministry"></canvas></div>
+    <div class="chart-box" id="ch-ministry-box"><h4>Ministry Sign-ups Distribution <span id="min-live-badge" style="font-size:10px;background:#1a7a4a;color:#fff;padding:2px 7px;border-radius:20px;font-family:monospace;font-weight:400;vertical-align:middle;margin-left:4px">● LIVE</span></h4><canvas id="ch-ministry"></canvas><div id="min-total" style="text-align:center;font-size:12px;color:#999;margin-top:6px"></div></div>
     <div class="chart-box"><h4>Event Registrations by Event</h4><canvas id="ch-events"></canvas></div>
   </div>
   <div class="chart-grid wide">
@@ -366,11 +366,52 @@ async function report(){
   if(pCatLabels.length){mkChart('ch-prayer','doughnut',pCatLabels,[{data:pCatVals,backgroundColor:PALETTE,borderWidth:2,borderColor:'#fff'}]);}
   else{document.getElementById('ch-prayer').parentElement.innerHTML='<h4>Prayer Request Categories</h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No data yet</p>';}
 
-  // Chart 3: Ministry sign-ups bar
-  const minMap=msData.reduce((m,s)=>{const k=s.ministry_slug||'Other';m[k]=(m[k]||0)+1;return m},{});
-  const minLabels=Object.keys(minMap).sort((a,b)=>minMap[b]-minMap[a]);const minVals=minLabels.map(k=>minMap[k]);
-  if(minLabels.length){mkChart('ch-ministry','bar',minLabels,[{label:'Sign-ups',data:minVals,backgroundColor:'#1a4a8a',borderRadius:3}]);}
-  else{document.getElementById('ch-ministry').parentElement.innerHTML='<h4>Ministry Sign-ups</h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No data yet</p>';}
+  // Chart 3: Ministry sign-ups PIE — live updating
+  let minChartInstance=null;
+  const buildMinPie=data=>{
+    const minMap=data.reduce((m,s)=>{const k=(s.ministry_slug||'other').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());m[k]=(m[k]||0)+1;return m},{});
+    const minLabels=Object.keys(minMap).sort((a,b)=>minMap[b]-minMap[a]);
+    const minVals=minLabels.map(k=>minMap[k]);
+    const total=minVals.reduce((s,v)=>s+v,0);
+    const totEl=document.getElementById('min-total');
+    if(totEl)totEl.textContent=total+' total sign-up'+(total!==1?'s':'');
+    if(!minLabels.length){
+      const box=document.getElementById('ch-ministry-box');
+      if(box)box.innerHTML='<h4>Ministry Sign-ups Distribution <span style="font-size:10px;background:#1a7a4a;color:#fff;padding:2px 7px;border-radius:20px;font-family:monospace">● LIVE</span></h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No sign-ups yet</p>';
+      return;
+    }
+    const ctx=document.getElementById('ch-ministry');
+    if(!ctx)return;
+    if(minChartInstance){
+      minChartInstance.data.labels=minLabels;
+      minChartInstance.data.datasets[0].data=minVals;
+      minChartInstance.data.datasets[0].backgroundColor=PALETTE.slice(0,minLabels.length);
+      minChartInstance.update('active');
+    } else {
+      minChartInstance=new Chart(ctx,{
+        type:'pie',
+        data:{labels:minLabels,datasets:[{data:minVals,backgroundColor:PALETTE.slice(0,minLabels.length),borderWidth:2,borderColor:'#fff'}]},
+        options:{responsive:true,plugins:{legend:{position:'right',labels:{font:{size:11},boxWidth:12}},tooltip:{callbacks:{label:ctx=>{const pct=Math.round(ctx.parsed/total*100);return ctx.label+': '+ctx.parsed+' ('+pct+'%)';}}}}},
+      });
+    }
+  };
+  buildMinPie(msData);
+
+  // Realtime subscription — updates pie whenever a new ministry signup is inserted
+  let liveMs=[...msData];
+  const minChannel=sb.channel('ministry-signups-live')
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'ministry_signups'},payload=>{
+      liveMs=[...liveMs,payload.new];
+      buildMinPie(liveMs);
+      // Flash the LIVE badge
+      const badge=document.getElementById('min-live-badge');
+      if(badge){badge.style.background='#dda23d';setTimeout(()=>{if(badge)badge.style.background='#1a7a4a';},1200);}
+    })
+    .subscribe();
+
+  // Cleanup channel when navigating away
+  const origNav=$('#nav').onclick;
+  $('#nav').onclick=e=>{sb.removeChannel(minChannel);$('#nav').onclick=origNav;if(origNav)origNav(e);};
 
   // Chart 4: Event registrations bar
   const evMap=erData.reduce((m,e)=>{const k=(e.event_title||'Other').slice(0,30);m[k]=(m[k]||0)+1;return m},{});
