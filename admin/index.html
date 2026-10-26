@@ -1,68 +1,452 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | Faithful Journey</title>
 <style>
-:root{--ink:#12162a;--indigo:#0f1428;--gold:#dda23d;--line:#e2d6b8;--bg:#f8f3e7}
+:root{--ink:#12162a;--indigo:#0f1428;--gold:#dda23d;--gold2:#f0cf95;--line:#e2d6b8;--bg:#f8f3e7;--red:#c0392b;--green:#1a7a4a;--blue:#1a4a8a}
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 #login{max-width:340px;margin:12vh auto;background:#fff;padding:30px;border:1px solid var(--line)}#login h2{margin-top:0}
 input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);font:inherit;background:#fff;color:var(--ink)}
-button{font:inherit;cursor:pointer;padding:9px 14px;border:1px solid var(--indigo);background:var(--indigo);color:#fff}button.g{background:var(--gold);color:var(--indigo);border-color:var(--gold)}button.l{background:none;color:var(--ink);border-color:var(--line)}
-#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}aside{background:var(--indigo);padding:18px 10px}aside b{color:var(--gold);display:block;padding:6px 10px 14px}aside a{display:block;color:#ddd;padding:9px 10px;cursor:pointer}aside a.on,aside a:hover{background:#ffffff14;color:#fff}
-main{padding:24px;overflow:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;color:#666}
+button{font:inherit;cursor:pointer;padding:9px 14px;border:1px solid var(--indigo);background:var(--indigo);color:#fff}
+button.g{background:var(--gold);color:var(--indigo);border-color:var(--gold)}
+button.l{background:none;color:var(--ink);border-color:var(--line)}
+button.ai{background:linear-gradient(135deg,#1a1a4a,#0f1428);color:#fff;border:1px solid #3a3a8a;display:inline-flex;align-items:center;gap:8px;font-size:13px}
+#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--indigo);padding:18px 10px}aside b{color:var(--gold);display:block;padding:6px 10px 14px}
+aside a{display:block;color:#ddd;padding:9px 10px;cursor:pointer}aside a.on,aside a:hover{background:#ffffff14;color:#fff}
+main{padding:24px;overflow:auto}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:#666}
 .bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.bar h2{margin:0;flex:1}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);padding:16px}.card b{font-size:26px;display:block}
-dialog{border:1px solid var(--line);padding:22px;width:min(560px,94vw)}dialog label{display:block;margin:10px 0 3px;font-size:12px;text-transform:capitalize;color:#555}dialog label.c{display:flex;gap:8px;align-items:center}dialog label.c input{width:auto}
-.w{overflow-x:auto}@media(max-width:760px){#app{grid-template-columns:1fr}aside{display:flex;flex-wrap:wrap}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);padding:16px}.card b{font-size:26px;display:block}
+.card.warn{border-color:#e0a000;background:#fffbf0}.card.warn b{color:#b07800}
+.card.urgent{border-color:var(--red);background:#fff5f5}.card.urgent b{color:var(--red)}
+dialog{border:1px solid var(--line);padding:22px;width:min(560px,94vw)}
+dialog label{display:block;margin:10px 0 3px;font-size:12px;text-transform:capitalize;color:#555}
+dialog label.c{display:flex;gap:8px;align-items:center}dialog label.c input{width:auto}
+.w{overflow-x:auto}
+@media(max-width:760px){#app{grid-template-columns:1fr}aside{display:flex;flex-wrap:wrap}}
+
+/* ── AI Report styles ── */
+#ai-report{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px;margin-top:20px;position:relative}
+#ai-report h3{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px}
+#ai-report h3 span.badge{font-size:10px;background:linear-gradient(135deg,#3a3a9a,#1a1a5a);color:#fff;padding:3px 8px;border-radius:20px;font-family:monospace;letter-spacing:0.05em;font-weight:400}
+#ai-report .ts{font-size:11px;color:#999;margin-bottom:16px;font-family:monospace}
+#ai-report-body{font-size:14px;line-height:1.8;color:#1a1a2e;white-space:pre-wrap}
+#ai-report-body .section-head{font-weight:700;color:var(--indigo);margin-top:14px;margin-bottom:4px;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;display:block}
+#ai-report-body .highlight{color:var(--green);font-weight:600}
+#ai-report-body .flag{color:var(--red);font-weight:600}
+#ai-report-body .neutral{color:#555}
+.ai-skeleton{display:flex;flex-direction:column;gap:10px}
+.ai-skeleton div{height:14px;background:linear-gradient(90deg,#eee 25%,#f5f5f5 50%,#eee 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:3px}
+.ai-skeleton div:nth-child(2){width:85%}.ai-skeleton div:nth-child(3){width:70%}.ai-skeleton div:nth-child(4){width:90%}.ai-skeleton div:nth-child(5){width:60%}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.regen-btn{position:absolute;top:20px;right:20px;font-size:12px;padding:6px 12px}
 </style></head><body>
-<div id="login"><h2>Church admin</h2><input id="em" type="email" placeholder="Email"><br><br><input id="pw" type="password" placeholder="Password"><br><br><button class="g" id="go">Sign in</button><p id="msg" style="color:#b00"></p></div>
-<div id="app" hidden><aside><b>Faithful Journey</b><div id="nav"></div><a id="out">Sign out</a></aside><main id="main"></main></div>
+
+<div id="login">
+  <h2>Church admin</h2>
+  <input id="em" type="email" placeholder="Email"><br><br>
+  <input id="pw" type="password" placeholder="Password"><br><br>
+  <button class="g" id="go">Sign in</button>
+  <p id="msg" style="color:#b00"></p>
+</div>
+
+<div id="app" hidden>
+  <aside><b>Faithful Journey</b><div id="nav"></div><a id="out">Sign out</a></aside>
+  <main id="main"></main>
+</div>
 <dialog id="dlg"><form method="dialog" id="frm"></form></dialog>
+
 <script src="../js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-const C=window.FJ_CONFIG||{},$=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-if(!C.SUPABASE_ANON_KEY){document.body.innerHTML='<p style="padding:40px">Add your Supabase anon key to <code>js/config.js</code>, then reload.</p>'}else{
+const C=window.FJ_CONFIG||{};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+if(!C.SUPABASE_ANON_KEY){
+  document.body.innerHTML='<p style="padding:40px">Add your Supabase anon key to <code>js/config.js</code>, then reload.</p>';
+}else{
 const sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
 const ST=(...a)=>'select:'+a.join(',');
+
 const T={
- sermons:{n:'Sermons',o:'date',cols:['title','speaker','series','date','published'],f:['title','speaker','series','topic','scripture','date:date','video_url','audio_url','notes_url','description:area','published:bool']},
- events:{n:'Events',o:'event_date',cols:['title','category','event_date','published'],f:['title','category','event_date:datetime-local','location','capacity:number','description:area','published:bool']},
- ministries:{n:'Ministries & pastors',o:'sort_order',asc:1,cols:['name','leader_name','leader_title','published'],f:['name','slug','short:area','leader_name','leader_title','leader_bio:area','leader_phone','leader_email','leader_photo_url','meets','sort_order:number','published:bool']},
- testimonies:{n:'Testimonies',nonew:1,cols:['name','category','status','created_at'],f:['name','category','format','content:area','status:'+ST('pending','approved','rejected')]},
- prayer_requests:{n:'Prayer requests',nonew:1,cols:['name','category','status','prayed_count','created_at'],f:['content:area','category','confidential:bool','status:'+ST('open','answered','hidden')]},
- contact_messages:{n:'Messages',nonew:1,cols:['name','email','subject','message','status','created_at'],f:['status:'+ST('new','read','replied')]},
- event_registrations:{n:'Event registrations',nonew:1,cols:['event_title','name','email','phone','volunteer','checkin_token','checked_in','created_at'],f:['checked_in:bool']},
- ministry_signups:{n:'Ministry sign-ups',nonew:1,cols:['ministry_slug','name','email','phone','involvement','created_at'],f:[]},
- membership_registrations:{n:'Membership registrations',nonew:1,cols:['first_name','last_name','phone','email','country','attending_since','status','created_at'],f:['status:select:pending,approved,rejected','notes:area']},
- newsletter_subscribers:{n:'Subscribers',nonew:1,cols:['email','created_at'],f:[]},
- donations:{n:'Donations',nonew:1,cols:['donor_name','donor_email','amount_kes','fund','method','status','created_at'],f:['status:'+ST('pending','confirmed','failed')]},
- profiles:{n:'Users & admins',nonew:1,nodel:1,cols:['full_name','email','role','created_at'],f:['full_name','role:'+ST('member','editor','admin')]}
+  sermons:{n:'Sermons',o:'date',cols:['title','speaker','series','date','published'],f:['title','speaker','series','topic','scripture','date:date','video_url','audio_url','notes_url','description:area','published:bool']},
+  events:{n:'Events',o:'event_date',cols:['title','category','event_date','published'],f:['title','category','event_date:datetime-local','location','capacity:number','description:area','published:bool']},
+  ministries:{n:'Ministries & pastors',o:'sort_order',asc:1,cols:['name','leader_name','leader_title','published'],f:['name','slug','short:area','leader_name','leader_title','leader_bio:area','leader_phone','leader_email','leader_photo_url','meets','sort_order:number','published:bool']},
+  testimonies:{n:'Testimonies',nonew:1,cols:['name','category','status','created_at'],f:['name','category','format','content:area','status:'+ST('pending','approved','rejected')]},
+  prayer_requests:{n:'Prayer requests',nonew:1,cols:['name','category','status','prayed_count','created_at'],f:['content:area','category','confidential:bool','status:'+ST('open','answered','hidden')]},
+  contact_messages:{n:'Messages',nonew:1,cols:['name','email','subject','message','status','created_at'],f:['status:'+ST('new','read','replied')]},
+  event_registrations:{n:'Event registrations',nonew:1,cols:['event_title','name','email','phone','volunteer','checkin_token','checked_in','created_at'],f:['checked_in:bool']},
+  ministry_signups:{n:'Ministry sign-ups',nonew:1,cols:['ministry_slug','name','email','phone','involvement','created_at'],f:[]},
+  membership_registrations:{n:'Membership registrations',nonew:1,cols:['first_name','last_name','phone','email','country','attending_since','status','created_at'],f:['status:select:pending,approved,rejected','notes:area']},
+  newsletter_subscribers:{n:'Subscribers',nonew:1,cols:['email','created_at'],f:[]},
+  donations:{n:'Donations',nonew:1,cols:['donor_name','donor_email','amount_kes','fund','method','status','created_at'],f:['status:'+ST('pending','confirmed','failed')]},
+  profiles:{n:'Users & admins',nonew:1,nodel:1,cols:['full_name','email','role','created_at'],f:['full_name','role:'+ST('member','editor','admin')]}
 };
+
 let cur,rows=[];
-const nav=()=>{$('#nav').innerHTML='<a data-v="dash">Dashboard</a>'+Object.keys(T).map(k=>'<a data-v="'+k+'">'+T[k].n+'</a>').join('')+'<a data-v="set">Live &amp; listen links</a>';
- $('#nav').onclick=e=>{const v=e.target.dataset.v;if(!v)return;[...$('#nav').children].forEach(a=>a.classList.toggle('on',a===e.target));v==='dash'?dash():v==='set'?settings():list(v)}};
-async function dash(){const q=[['Sermons','sermons'],['Events','events'],['Pending testimonies','testimonies','status','pending'],['Open prayer requests','prayer_requests','status','open'],['New messages','contact_messages','status','new'],['Pending memberships','membership_registrations','status','pending'],['Subscribers','newsletter_subscribers'],['Pending donations','donations','status','pending']];
- const r=await Promise.all(q.map(x=>{let b=sb.from(x[1]).select('*',{count:'exact',head:true});if(x[2])b=b.eq(x[2],x[3]);return b}));
- $('#main').innerHTML='<div class="bar"><h2>Dashboard</h2></div><div class="cards">'+q.map((x,i)=>'<div class="card"><b>'+(r[i].count??'–')+'</b>'+x[0]+'</div>').join('')+'</div>'}
-async function list(t){cur=t;const c=T[t],r=await sb.from(t).select('*').order(c.o||'created_at',{ascending:!!c.asc}).limit(500);if(r.error){$('#main').innerHTML='<p>'+esc(r.error.message)+'</p>';return}rows=r.data;
- $('#main').innerHTML='<div class="bar"><h2>'+c.n+' ('+rows.length+')</h2>'+(c.nonew?'':'<button class="g" id="new">+ New</button>')+'<button class="l" id="csv">Export CSV</button></div><div class="w"><table><tr>'+c.cols.map(x=>'<th>'+x.replace(/_/g,' ')+'</th>').join('')+'<th></th></tr>'+rows.map((x,i)=>'<tr>'+c.cols.map(k=>'<td>'+(typeof x[k]==='boolean'?(x[k]?'✓':'–'):esc(String(x[k]??'').slice(0,70)))+'</td>').join('')+'<td style="white-space:nowrap">'+(c.f.length?'<button class="l" data-e="'+i+'">Edit</button> ':'')+(c.nodel?'':'<button class="l" data-d="'+i+'">Delete</button>')+'</td></tr>').join('')+'</table></div>';
- const nb=$('#new');if(nb)nb.onclick=()=>form();$('#csv').onclick=csv;
- $('#main').onclick=async e=>{const d=e.target.dataset;if(d.e!=null)form(rows[d.e]);if(d.d!=null&&confirm('Delete this record?')){const x=await sb.from(cur).delete().eq('id',rows[d.d].id);x.error?alert(x.error.message):list(cur)}}}
-function form(row){const c=T[cur];row=row||{};
- $('#frm').innerHTML='<h3>'+(row.id?'Edit':'New')+' '+c.n.toLowerCase()+'</h3>'+c.f.map(s=>{const[n,ty,o]=s.split(':'),v=row[n];const L=n.replace(/_/g,' ');
-  if(ty==='bool')return'<label class="c"><input type="checkbox" name="'+n+'" '+(v!==false&&(v||!row.id&&n==='published')?'checked':'')+'> '+L+'</label>';
-  if(ty==='area')return'<label>'+L+'</label><textarea name="'+n+'" rows="4">'+esc(v)+'</textarea>';
-  if(ty==='select')return'<label>'+L+'</label><select name="'+n+'">'+o.split(',').map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('')+'</select>';
-  const val=ty==='datetime-local'&&v?new Date(new Date(v)-new Date(v).getTimezoneOffset()*6e4).toISOString().slice(0,16):(v??'');
-  return'<label>'+L+'</label><input name="'+n+'" type="'+(ty||'text')+'" value="'+esc(val)+'">'}).join('')+'<p><button class="g" id="sv" value="x">Save</button> <button class="l" value="cancel">Cancel</button></p>';
- $('#dlg').showModal();$('#sv').onclick=async e=>{e.preventDefault();const o={};c.f.forEach(s=>{const[n,ty]=s.split(':'),el=$('#frm [name='+n+']');o[n]=ty==='bool'?el.checked:el.value===''?null:ty==='number'?+el.value:ty==='datetime-local'?new Date(el.value).toISOString():el.value});
-  const x=row.id?await sb.from(cur).update(o).eq('id',row.id):await sb.from(cur).insert(o);if(x.error)return alert(x.error.message);$('#dlg').close();list(cur)}}
-function csv(){const k=Object.keys(rows[0]||{}),b=[k.join(',')].concat(rows.map(r=>k.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(','))).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'text/csv'}));a.download=cur+'.csv';a.click()}
-async function settings(){const r=await sb.from('site_settings').select('value').eq('key','links').maybeSingle(),v=(r.data&&r.data.value)||{},K=[['youtube','YouTube live/channel URL'],['facebook','Facebook live/page URL'],['instagram','Instagram URL'],['spotify','Spotify podcast/show URL'],['podbean','Podbean podcast URL']];
- $('#main').innerHTML='<div class="bar"><h2>Live &amp; listen links</h2></div><p>These power the “Watch Live” and “Listen on the Go” buttons. Leave blank to show “Coming soon”.</p><div style="max-width:560px">'+K.map(k=>'<label>'+k[1]+'</label><input id="L_'+k[0]+'" value="'+esc(v[k[0]]||'')+'">').join('')+'<p><button class="g" id="sl">Save links</button></p></div>';
- $('#sl').onclick=async()=>{const o={};K.forEach(k=>o[k[0]]=$('#L_'+k[0]).value.trim());const x=await sb.from('site_settings').upsert({key:'links',value:o});alert(x.error?x.error.message:'Saved')}}
-async function enter(){const u=(await sb.auth.getUser()).data.user;if(!u)return;const p=await sb.from('profiles').select('role').eq('id',u.id).maybeSingle();
- if(!p.data||!['admin','editor'].includes(p.data.role)){await sb.auth.signOut();$('#msg').textContent='This account doesn’t have admin access.';return}
- $('#login').hidden=true;$('#app').hidden=false;nav();dash()}
-$('#go').onclick=async()=>{const r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});r.error?$('#msg').textContent=r.error.message:enter()};
+
+const nav=()=>{
+  $('#nav').innerHTML='<a data-v="dash">Dashboard</a>'+
+    '<a data-v="report">&#x2728; AI Report</a>'+
+    Object.keys(T).map(k=>'<a data-v="'+k+'">'+T[k].n+'</a>').join('')+
+    '<a data-v="set">Live &amp; listen links</a>';
+  $('#nav').onclick=e=>{
+    const v=e.target.dataset.v;if(!v)return;
+    [...$('#nav').children].forEach(a=>a.classList.toggle('on',a===e.target));
+    if(v==='dash')dash();else if(v==='set')settings();else if(v==='report')report();else list(v);
+  }
+};
+
+/* ══════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════ */
+async function dash(){
+  const q=[
+    ['Sermons','sermons'],['Events','events'],
+    ['Pending testimonies','testimonies','status','pending'],
+    ['Open prayer requests','prayer_requests','status','open'],
+    ['New messages','contact_messages','status','new'],
+    ['Pending memberships','membership_registrations','status','pending'],
+    ['Subscribers','newsletter_subscribers'],
+    ['Pending donations','donations','status','pending']
+  ];
+  const r=await Promise.all(q.map(x=>{let b=sb.from(x[1]).select('*',{count:'exact',head:true});if(x[2])b=b.eq(x[2],x[3]);return b}));
+  const counts=q.map((x,i)=>r[i].count??0);
+  const urgent=i=>counts[i]>0;
+  $('#main').innerHTML=
+    '<div class="bar"><h2>Dashboard</h2><button class="ai" onclick="report()">&#x2728; Generate AI Report</button></div>'+
+    '<div class="cards">'+q.map((x,i)=>{
+      const cls=urgent(i)&&[2,4,5].includes(i)?'urgent':urgent(i)&&[3,7].includes(i)?'warn':'';
+      return'<div class="card '+cls+'" style="cursor:pointer" onclick="navTo(\''+['sermons','events','testimonies','prayer_requests','contact_messages','membership_registrations','newsletter_subscribers','donations'][i]+'\')"><b>'+counts[i]+'</b>'+x[0]+'</div>';
+    }).join('')+'</div>';
+}
+
+function navTo(v){
+  [...$('#nav').children].forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  list(v);
+}
+
+/* ══════════════════════════════════════
+   AI REPORT
+══════════════════════════════════════ */
+async function report(){
+  $('#main').innerHTML=
+    '<div class="bar"><h2>AI Activity Report</h2></div>'+
+    '<div id="ai-report">'+
+      '<h3>Church Dashboard Intelligence <span class="badge">AI</span></h3>'+
+      '<div class="ts">Generating report...</div>'+
+      '<div id="ai-report-body"><div class="ai-skeleton"><div></div><div></div><div></div><div></div><div></div></div></div>'+
+    '</div>';
+
+  // Fetch all data in parallel
+  const [
+    sermons, events, ministries,
+    testimonies_all, testimonies_pend,
+    prayers_all, prayers_open, prayers_ans,
+    messages_all, messages_new,
+    event_regs, ministry_sups,
+    memberships_all, memberships_pend, memberships_app,
+    subs, donations_all, donations_pend, donations_conf
+  ] = await Promise.all([
+    sb.from('sermons').select('*',{count:'exact',head:true}),
+    sb.from('events').select('title,event_date,category').order('event_date'),
+    sb.from('ministries').select('name,leader_name,published'),
+    sb.from('testimonies').select('*',{count:'exact',head:true}),
+    sb.from('testimonies').select('*',{count:'exact',head:true}).eq('status','pending'),
+    sb.from('prayer_requests').select('category,status,created_at,prayed_count'),
+    sb.from('prayer_requests').select('*',{count:'exact',head:true}).eq('status','open'),
+    sb.from('prayer_requests').select('*',{count:'exact',head:true}).eq('status','answered'),
+    sb.from('contact_messages').select('*',{count:'exact',head:true}),
+    sb.from('contact_messages').select('*',{count:'exact',head:true}).eq('status','new'),
+    sb.from('event_registrations').select('event_title,volunteer,checked_in,created_at'),
+    sb.from('ministry_signups').select('ministry_slug,involvement,created_at'),
+    sb.from('membership_registrations').select('country,attending_since,created_at,status'),
+    sb.from('membership_registrations').select('*',{count:'exact',head:true}).eq('status','pending'),
+    sb.from('membership_registrations').select('*',{count:'exact',head:true}).eq('status','approved'),
+    sb.from('newsletter_subscribers').select('created_at'),
+    sb.from('donations').select('amount_kes,fund,status,created_at'),
+    sb.from('donations').select('*',{count:'exact',head:true}).eq('status','pending'),
+    sb.from('donations').select('amount_kes').eq('status','confirmed')
+  ]);
+
+  // Process data
+  const now=new Date();
+  const daysAgo=d=>new Date(now-d*864e5).toISOString();
+  const week7=daysAgo(7),week30=daysAgo(30);
+
+  const evData=events.data||[];
+  const upcoming=evData.filter(e=>new Date(e.event_date)>=now);
+  const nextEv=upcoming[0];
+
+  const prData=prayers_all.data||[];
+  const prayerCats=[...new Set(prData.map(p=>p.category).filter(Boolean))];
+  const topPrayerCat=prayerCats.length?prayerCats.sort((a,b)=>prData.filter(p=>p.category===b).length-prData.filter(p=>p.category===a).length)[0]:null;
+  const recentPrayers=prData.filter(p=>p.created_at>week7).length;
+  const totalPrayed=prData.reduce((s,p)=>s+(p.prayed_count||0),0);
+
+  const erData=event_regs.data||[];
+  const erRecent=erData.filter(e=>e.created_at>week30);
+  const topEvent=erData.length?Object.entries(erData.reduce((m,e)=>{m[e.event_title]=(m[e.event_title]||0)+1;return m},{})).sort((a,b)=>b[1]-a[1])[0]:null;
+  const volunteers=erData.filter(e=>e.volunteer).length;
+
+  const msData=ministry_sups.data||[];
+  const topMinistry=msData.length?Object.entries(msData.reduce((m,e)=>{m[e.ministry_slug]=(m[e.ministry_slug]||0)+1;return m},{})).sort((a,b)=>b[1]-a[1])[0]:null;
+  const recentSignups=msData.filter(s=>s.created_at>week30).length;
+
+  const memData=memberships_all.data||[];
+  const memRecent=memData.filter(m=>m.created_at>week30).length;
+  const countries=[...new Set(memData.map(m=>m.country).filter(Boolean))];
+  const topCountry=countries.length?countries.sort((a,b)=>memData.filter(m=>m.country===b).length-memData.filter(m=>m.country===a).length)[0]:null;
+
+  const subData=subs.data||[];
+  const subRecent=subData.filter(s=>s.created_at>week30).length;
+  const subWeek=subData.filter(s=>s.created_at>week7).length;
+
+  const donData=donations_all.data||[];
+  const confirmedTotal=(donations_conf.data||[]).reduce((s,d)=>s+(d.amount_kes||0),0);
+  const donRecent=donData.filter(d=>d.created_at>week30).length;
+  const topFund=donData.length?Object.entries(donData.reduce((m,d)=>{if(d.fund)m[d.fund]=(m[d.fund]||0)+1;return m},{})).sort((a,b)=>b[1]-a[1])[0]:null;
+
+  const minData=ministries.data||[];
+  const publishedMin=minData.filter(m=>m.published).length;
+
+  // Build report text
+  const ts=now.toLocaleDateString('en-KE',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' · '+now.toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'});
+
+  const fmt=n=>n?.toLocaleString()??'0';
+  const pct=(a,b)=>b>0?Math.round(a/b*100)+'%':'0%';
+
+  let report=``;
+
+  // Urgent alerts
+  const alerts=[];
+  if((messages_new.count||0)>0) alerts.push(`${messages_new.count} unread contact message${messages_new.count>1?'s':''}`);
+  if((testimonies_pend.count||0)>0) alerts.push(`${testimonies_pend.count} testimony submission${testimonies_pend.count>1?'s':''} awaiting review`);
+  if((memberships_pend.count||0)>0) alerts.push(`${memberships_pend.count} membership registration${memberships_pend.count>1?'s':''} pending approval`);
+  if((donations_pend.count||0)>0) alerts.push(`${donations_pend.count} donation record${donations_pend.count>1?'s':''} unconfirmed`);
+
+  if(alerts.length){
+    report+=`⚠ ITEMS REQUIRING ATTENTION\n`;
+    alerts.forEach(a=>report+=`  • ${a}\n`);
+    report+=`\n`;
+  }
+
+  // Overview
+  report+=`WEBSITE ACTIVITY OVERVIEW\n`;
+  report+=`Faithful Journey Church International — ${ts}\n\n`;
+
+  // Membership
+  report+=`MEMBERSHIP\n`;
+  report+=`${fmt(memberships_all.count)} total registrations received`;
+  if(memberships_app.count>0) report+=`, ${fmt(memberships_app.count)} approved (${pct(memberships_app.count,memberships_all.count)})`;
+  report+=`.\n`;
+  if(memRecent>0) report+=`${memRecent} new registration${memRecent>1?'s':''} in the last 30 days`;
+  if(topCountry) report+=` — most members from ${topCountry}`;
+  report+=`.\n`;
+  if(countries.length>1) report+=`Members registered from ${countries.length} countries: ${countries.slice(0,5).join(', ')}${countries.length>5?' and more':''}.`;
+  report+=`\n\n`;
+
+  // Prayer
+  report+=`PRAYER WALL\n`;
+  report+=`${fmt(prayers_all.count)} prayer requests total — ${fmt(prayers_open.count)} open, ${fmt(prayers_ans.count)} answered`;
+  if(prayers_ans.count>0&&prayers_all.count>0) report+=` (${pct(prayers_ans.count,prayers_all.count)} answered rate)`;
+  report+=`.\n`;
+  if(totalPrayed>0) report+=`Community has prayed ${fmt(totalPrayed)} times across all requests — showing strong engagement.\n`;
+  if(recentPrayers>0) report+=`${recentPrayers} new request${recentPrayers>1?'s':''} submitted in the last 7 days.\n`;
+  if(topPrayerCat) report+=`Most common prayer category: ${topPrayerCat}.\n`;
+  report+=`\n`;
+
+  // Events
+  report+=`EVENTS & REGISTRATIONS\n`;
+  report+=`${fmt(erData.length)} total event registrations, ${volunteers} volunteer${volunteers!==1?'s':''} signed up.\n`;
+  if(erRecent.length>0) report+=`${erRecent.length} registrations in the last 30 days.\n`;
+  if(topEvent) report+=`Most registered event: "${topEvent[0]}" with ${topEvent[1]} registration${topEvent[1]>1?'s':''}.\n`;
+  if(nextEv) report+=`Next upcoming event: "${nextEv.title}" on ${new Date(nextEv.event_date).toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'short',year:'numeric'})} (${nextEv.category||'General'}).\n`;
+  report+=`\n`;
+
+  // Ministry sign-ups
+  report+=`MINISTRY SIGN-UPS\n`;
+  report+=`${fmt(msData.length)} total sign-ups across ${publishedMin} active ministries.\n`;
+  if(recentSignups>0) report+=`${recentSignups} new sign-up${recentSignups>1?'s':''} in the last 30 days.\n`;
+  if(topMinistry) report+=`Most joined ministry: ${topMinistry[0]} (${topMinistry[1]} sign-up${topMinistry[1]>1?'s':''}).\n`;
+  report+=`\n`;
+
+  // Newsletter
+  report+=`NEWSLETTER SUBSCRIBERS\n`;
+  report+=`${fmt(subData.length)} total subscribers.\n`;
+  if(subRecent>0) report+=`${subRecent} new subscriber${subRecent>1?'s':''} this month`;
+  if(subWeek>0) report+=`, ${subWeek} this week`;
+  report+=subRecent>0?`.\n`:`\n`;
+  report+=`\n`;
+
+  // Sermons
+  report+=`SERMONS\n`;
+  report+=`${fmt(sermons.count)} sermon${sermons.count!==1?'s':''} in the library.\n\n`;
+
+  // Giving
+  report+=`GIVING\n`;
+  if(confirmedTotal>0) report+=`KES ${fmt(Math.round(confirmedTotal))} confirmed in total giving.\n`;
+  if(donRecent>0) report+=`${donRecent} donation record${donRecent>1?'s':''} submitted in the last 30 days.\n`;
+  if(topFund) report+=`Most supported fund: ${topFund[0]}.\n`;
+  report+=`\n`;
+
+  // Messages
+  report+=`CONTACT MESSAGES\n`;
+  report+=`${fmt(messages_all.count)} message${messages_all.count!==1?'s':''} received total`;
+  if(messages_new.count>0) report+=` — ${messages_new.count} unread and awaiting response`;
+  report+=`.\n\n`;
+
+  // Recommendations
+  const recs=[];
+  if((memberships_pend.count||0)>0) recs.push(`Review and process ${memberships_pend.count} pending membership registration${memberships_pend.count>1?'s':''}.`);
+  if((messages_new.count||0)>0) recs.push(`Respond to ${messages_new.count} unread contact message${messages_new.count>1?'s':''}.`);
+  if((testimonies_pend.count||0)>0) recs.push(`Approve or reject ${testimonies_pend.count} pending testimony submission${testimonies_pend.count>1?'s':''}.`);
+  if((prayers_open.count||0)>5) recs.push(`${prayers_open.count} prayer requests are open — consider assigning a prayer team to follow up.`);
+  if(nextEv) recs.push(`Prepare check-in logistics for "${nextEv.title}" on ${new Date(nextEv.event_date).toLocaleDateString('en-KE',{day:'numeric',month:'short'})}.`);
+  if(subWeek>0) recs.push(`Send a newsletter update — ${subWeek} new subscriber${subWeek>1?'s':''} this week.`);
+  if((donations_pend.count||0)>0) recs.push(`Confirm ${donations_pend.count} pending donation record${donations_pend.count>1?'s':''}.`);
+
+  if(recs.length){
+    report+=`RECOMMENDED ACTIONS\n`;
+    recs.forEach((r,i)=>report+=`${i+1}. ${r}\n`);
+    report+=`\n`;
+  }
+
+  report+=`——\nReport generated automatically from live database · Faithful Journey Church International`;
+
+  // Render
+  const bodyEl=$('#ai-report-body');
+  const tsEl=$('#ai-report').querySelector('.ts');
+  tsEl.textContent='Generated: '+ts;
+
+  // Format sections with color
+  let html=esc(report)
+    .replace(/^(⚠ ITEMS REQUIRING ATTENTION)/gm,'<span class="section-head" style="color:#b00">$1</span>')
+    .replace(/^([A-Z &]+)\n/gm,'<span class="section-head">$1</span>')
+    .replace(/(unread|awaiting|pending|Pending|unconfirmed)/g,'<span class="flag">$1</span>')
+    .replace(/(\d+ approved|\d+ answered|confirmed|strong engagement)/g,'<span class="highlight">$1</span>')
+    .replace(/^(RECOMMENDED ACTIONS)/gm,'<span class="section-head" style="color:var(--blue)">$1</span>')
+    .replace(/^(\d+\. .*)/gm,'<span style="color:var(--blue)">$1</span>');
+
+  bodyEl.innerHTML=html;
+
+  // Add regenerate button
+  const btn=document.createElement('button');
+  btn.className='l regen-btn';btn.textContent='↻ Regenerate';
+  btn.onclick=report;
+  $('#ai-report').appendChild(btn);
+}
+
+/* ══════════════════════════════════════
+   TABLE LIST
+══════════════════════════════════════ */
+async function list(t){
+  cur=t;const c=T[t];
+  const r=await sb.from(t).select('*').order(c.o||'created_at',{ascending:!!c.asc}).limit(500);
+  if(r.error){$('#main').innerHTML='<p>'+esc(r.error.message)+'</p>';return}
+  rows=r.data;
+  $('#main').innerHTML=
+    '<div class="bar"><h2>'+c.n+' ('+rows.length+')</h2>'+
+    (c.nonew?'':'<button class="g" id="new">+ New</button>')+
+    '<button class="l" id="csv">Export CSV</button></div>'+
+    '<div class="w"><table><tr>'+c.cols.map(x=>'<th>'+x.replace(/_/g,' ')+'</th>').join('')+'<th></th></tr>'+
+    rows.map((x,i)=>'<tr>'+c.cols.map(k=>'<td>'+(typeof x[k]==='boolean'?(x[k]?'✓':'–'):esc(String(x[k]??'').slice(0,70)))+'</td>').join('')+
+    '<td style="white-space:nowrap">'+
+    (c.f.length?'<button class="l" data-e="'+i+'">Edit</button> ':'')+
+    (c.nodel?'':'<button class="l" data-d="'+i+'">Delete</button>')+
+    '</td></tr>').join('')+'</table></div>';
+  const nb=$('#new');if(nb)nb.onclick=()=>form();
+  $('#csv').onclick=csv;
+  $('#main').onclick=async e=>{
+    const d=e.target.dataset;
+    if(d.e!=null)form(rows[d.e]);
+    if(d.d!=null&&confirm('Delete this record?')){
+      const x=await sb.from(cur).delete().eq('id',rows[d.d].id);
+      x.error?alert(x.error.message):list(cur);
+    }
+  }
+}
+
+/* ══════════════════════════════════════
+   FORM (edit / new)
+══════════════════════════════════════ */
+function form(row){
+  const c=T[cur];row=row||{};
+  $('#frm').innerHTML=
+    '<h3>'+(row.id?'Edit':'New')+' '+c.n.toLowerCase()+'</h3>'+
+    c.f.map(s=>{
+      const[n,ty,o]=s.split(':'),v=row[n];const L=n.replace(/_/g,' ');
+      if(ty==='bool')return'<label class="c"><input type="checkbox" name="'+n+'" '+(v!==false&&(v||!row.id&&n==='published')?'checked':'')+'> '+L+'</label>';
+      if(ty==='area')return'<label>'+L+'</label><textarea name="'+n+'" rows="4">'+esc(v)+'</textarea>';
+      if(ty==='select')return'<label>'+L+'</label><select name="'+n+'">'+o.split(',').map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('')+'</select>';
+      const val=ty==='datetime-local'&&v?new Date(new Date(v)-new Date(v).getTimezoneOffset()*6e4).toISOString().slice(0,16):(v??'');
+      return'<label>'+L+'</label><input name="'+n+'" type="'+(ty||'text')+'" value="'+esc(val)+'">';
+    }).join('')+
+    '<p><button class="g" id="sv" value="x">Save</button> <button class="l" value="cancel">Cancel</button></p>';
+  $('#dlg').showModal();
+  $('#sv').onclick=async e=>{
+    e.preventDefault();
+    const o={};
+    c.f.forEach(s=>{
+      const[n,ty]=s.split(':'),el=$('#frm [name='+n+']');
+      o[n]=ty==='bool'?el.checked:el.value===''?null:ty==='number'?+el.value:ty==='datetime-local'?new Date(el.value).toISOString():el.value;
+    });
+    const x=row.id?await sb.from(cur).update(o).eq('id',row.id):await sb.from(cur).insert(o);
+    if(x.error)return alert(x.error.message);
+    $('#dlg').close();list(cur);
+  }
+}
+
+/* ══════════════════════════════════════
+   CSV EXPORT
+══════════════════════════════════════ */
+function csv(){
+  const k=Object.keys(rows[0]||{});
+  const b=[k.join(',')].concat(rows.map(r=>k.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(','))).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([b],{type:'text/csv'}));
+  a.download=cur+'.csv';a.click();
+}
+
+/* ══════════════════════════════════════
+   SETTINGS (live/listen links)
+══════════════════════════════════════ */
+async function settings(){
+  const r=await sb.from('site_settings').select('value').eq('key','links').maybeSingle();
+  const v=(r.data&&r.data.value)||{};
+  const K=[['youtube','YouTube live/channel URL'],['facebook','Facebook live/page URL'],['instagram','Instagram URL'],['spotify','Spotify podcast/show URL'],['podbean','Podbean podcast URL']];
+  $('#main').innerHTML=
+    '<div class="bar"><h2>Live &amp; listen links</h2></div>'+
+    '<p>These power the "Watch Live" and "Listen on the Go" buttons. Leave blank to show "Coming soon".</p>'+
+    '<div style="max-width:560px">'+K.map(k=>'<label>'+k[1]+'</label><input id="L_'+k[0]+'" value="'+esc(v[k[0]]||'')+'">').join('')+
+    '<p><button class="g" id="sl">Save links</button></p></div>';
+  $('#sl').onclick=async()=>{
+    const o={};K.forEach(k=>o[k[0]]=$('#L_'+k[0]).value.trim());
+    const x=await sb.from('site_settings').upsert({key:'links',value:o});
+    alert(x.error?x.error.message:'Saved');
+  }
+}
+
+/* ══════════════════════════════════════
+   AUTH
+══════════════════════════════════════ */
+async function enter(){
+  const u=(await sb.auth.getUser()).data.user;if(!u)return;
+  const p=await sb.from('profiles').select('role').eq('id',u.id).maybeSingle();
+  if(!p.data||!['admin','editor'].includes(p.data.role)){
+    await sb.auth.signOut();
+    $('#msg').textContent='This account doesn\u2019t have admin access.';return;
+  }
+  $('#login').hidden=true;$('#app').hidden=false;nav();dash();
+}
+
+$('#go').onclick=async()=>{
+  const r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});
+  r.error?$('#msg').textContent=r.error.message:enter();
+};
 $('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
-enter()}
+enter();
+}
 </script></body></html>
