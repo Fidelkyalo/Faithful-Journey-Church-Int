@@ -41,6 +41,13 @@ dialog label.c{display:flex;gap:8px;align-items:center}dialog label.c input{widt
 .ai-skeleton div:nth-child(2){width:85%}.ai-skeleton div:nth-child(3){width:70%}.ai-skeleton div:nth-child(4){width:90%}.ai-skeleton div:nth-child(5){width:60%}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .regen-btn{position:absolute;top:20px;right:20px;font-size:12px;padding:6px 12px}
+/* ── Charts ── */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
+.chart-grid.wide{grid-template-columns:1fr}
+.chart-box{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px}
+.chart-box h4{margin:0 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:#666}
+.chart-box canvas{max-height:260px}
+@media(max-width:760px){.chart-grid{grid-template-columns:1fr}}
 </style></head><body>
 
 <div id="login">
@@ -59,6 +66,7 @@ dialog label.c{display:flex;gap:8px;align-items:center}dialog label.c input{widt
 
 <script src="../js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
 const C=window.FJ_CONFIG||{};
 const $=s=>document.querySelector(s);
@@ -316,10 +324,68 @@ async function report(){
 
   report+=`——\nReport generated automatically from live database · Faithful Journey Church International`;
 
-  // Render
+  // Render charts first
+  const chartsHtml=`
+  <div class="chart-grid">
+    <div class="chart-box"><h4>Monthly Activity (last 6 months)</h4><canvas id="ch-trend"></canvas></div>
+    <div class="chart-box"><h4>Prayer Request Categories</h4><canvas id="ch-prayer"></canvas></div>
+    <div class="chart-box"><h4>Ministry Sign-ups</h4><canvas id="ch-ministry"></canvas></div>
+    <div class="chart-box"><h4>Event Registrations by Event</h4><canvas id="ch-events"></canvas></div>
+  </div>
+  <div class="chart-grid wide">
+    <div class="chart-box"><h4>Giving by Fund (KES)</h4><canvas id="ch-giving"></canvas></div>
+  </div>`;
+
   const bodyEl=$('#ai-report-body');
   const tsEl=$('#ai-report').querySelector('.ts');
   tsEl.textContent='Generated: '+ts;
+  bodyEl.innerHTML=chartsHtml+'<div id="ai-text"></div>';
+
+  // Helper: last N months labels
+  const monthLabels=n=>{const r=[];for(let i=n-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);r.push(d.toLocaleString('en',{month:'short',year:'2-digit'}));}return r;};
+  const monthBucket=(items,dateField,n)=>{const buckets=new Array(n).fill(0);items.forEach(x=>{const d=new Date(x[dateField]||x.created_at);const diff=(now.getFullYear()-d.getFullYear())*12+(now.getMonth()-d.getMonth());if(diff>=0&&diff<n)buckets[n-1-diff]++;});return buckets;};
+  const PALETTE=['#dda23d','#1a4a8a','#1a7a4a','#c0392b','#6a3aa2','#2a7a8a','#a24a1a','#4a6aa2'];
+  const mkChart=(id,type,labels,datasets,opts={})=>{
+    const ctx=document.getElementById(id);if(!ctx)return;
+    new Chart(ctx,{type,data:{labels,datasets},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:12}}},scales:type==='bar'||type==='line'?{y:{beginAtZero:true,ticks:{precision:0}}}:{},...opts}});
+  };
+
+  const N=6;const mLabels=monthLabels(N);
+
+  // Chart 1: Monthly trend lines - memberships, prayers, signups, event regs
+  mkChart('ch-trend','line',mLabels,[
+    {label:'Memberships',data:monthBucket(memData,'created_at',N),borderColor:'#dda23d',backgroundColor:'rgba(221,162,61,0.1)',tension:0.4,fill:true},
+    {label:'Prayer Requests',data:monthBucket(prData,'created_at',N),borderColor:'#1a4a8a',backgroundColor:'rgba(26,74,138,0.08)',tension:0.4,fill:true},
+    {label:'Ministry Sign-ups',data:monthBucket(msData,'created_at',N),borderColor:'#1a7a4a',backgroundColor:'rgba(26,122,74,0.08)',tension:0.4,fill:true},
+    {label:'Event RSVPs',data:monthBucket(erData,'created_at',N),borderColor:'#c0392b',backgroundColor:'rgba(192,57,43,0.08)',tension:0.4,fill:true},
+  ]);
+
+  // Chart 2: Prayer categories doughnut
+  const pCatMap=prData.reduce((m,p)=>{const k=p.category||'Unspecified';m[k]=(m[k]||0)+1;return m},{});
+  const pCatLabels=Object.keys(pCatMap);const pCatVals=Object.values(pCatMap);
+  if(pCatLabels.length){mkChart('ch-prayer','doughnut',pCatLabels,[{data:pCatVals,backgroundColor:PALETTE,borderWidth:2,borderColor:'#fff'}]);}
+  else{document.getElementById('ch-prayer').parentElement.innerHTML='<h4>Prayer Request Categories</h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No data yet</p>';}
+
+  // Chart 3: Ministry sign-ups bar
+  const minMap=msData.reduce((m,s)=>{const k=s.ministry_slug||'Other';m[k]=(m[k]||0)+1;return m},{});
+  const minLabels=Object.keys(minMap).sort((a,b)=>minMap[b]-minMap[a]);const minVals=minLabels.map(k=>minMap[k]);
+  if(minLabels.length){mkChart('ch-ministry','bar',minLabels,[{label:'Sign-ups',data:minVals,backgroundColor:'#1a4a8a',borderRadius:3}]);}
+  else{document.getElementById('ch-ministry').parentElement.innerHTML='<h4>Ministry Sign-ups</h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No data yet</p>';}
+
+  // Chart 4: Event registrations bar
+  const evMap=erData.reduce((m,e)=>{const k=(e.event_title||'Other').slice(0,30);m[k]=(m[k]||0)+1;return m},{});
+  const evLabels=Object.keys(evMap).sort((a,b)=>evMap[b]-evMap[a]).slice(0,8);const evVals=evLabels.map(k=>evMap[k]);
+  if(evLabels.length){mkChart('ch-events','bar',evLabels,[{label:'Registrations',data:evVals,backgroundColor:'#dda23d',borderRadius:3}]);}
+  else{document.getElementById('ch-events').parentElement.innerHTML='<h4>Event Registrations by Event</h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No data yet</p>';}
+
+  // Chart 5: Giving by fund bar
+  const gMap=donData.reduce((m,d)=>{if(d.fund&&d.amount_kes){m[d.fund]=(m[d.fund]||0)+d.amount_kes;}return m},{});
+  const gLabels=Object.keys(gMap).sort((a,b)=>gMap[b]-gMap[a]);const gVals=gLabels.map(k=>gMap[k]);
+  if(gLabels.length){mkChart('ch-giving','bar',gLabels,[{label:'KES',data:gVals,backgroundColor:PALETTE,borderRadius:3}]);}
+  else{document.getElementById('ch-giving').parentElement.innerHTML='<h4>Giving by Fund (KES)</h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No donation data yet</p>';}
+
+  // Now render text report into #ai-text
+  const textTarget=document.getElementById('ai-text');
 
   // Format sections with color
   let html=esc(report)
@@ -330,7 +396,8 @@ async function report(){
     .replace(/^(RECOMMENDED ACTIONS)/gm,'<span class="section-head" style="color:var(--blue)">$1</span>')
     .replace(/^(\d+\. .*)/gm,'<span style="color:var(--blue)">$1</span>');
 
-  bodyEl.innerHTML=html;
+  textTarget.style.cssText='font-size:14px;line-height:1.8;color:#1a1a2e;white-space:pre-wrap;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)';
+  textTarget.innerHTML=html;
 
   // Add regenerate button
   const btn=document.createElement('button');
