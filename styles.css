@@ -343,17 +343,6 @@
   .apostle-word{padding:32px 28px;}
 }
 
-/* ===== Ministry Members List ===== */
-.members-section{padding:72px 0; background:var(--parchment-dim);}
-.members-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin-top:28px;}
-.member-card{background:var(--card-bg); border:1px solid var(--paper-line); padding:18px 20px; border-radius:2px; display:flex; align-items:center; gap:14px;}
-.member-avatar{width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--gold),var(--rust)); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:16px; color:var(--indigo-deep); font-weight:600;}
-.member-info .mname{font-size:14.5px; font-weight:600; color:var(--ink); margin-bottom:2px;}
-.member-info .mrole{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--rust);}
-.member-info .mdate{font-size:11px; color:var(--ink-soft); margin-top:2px;}
-.members-empty{color:var(--ink-soft); font-size:14px; margin-top:16px; font-style:italic;}
-.members-loading{color:var(--ink-soft); font-size:13px; margin-top:16px;}
-
 /* ===== Interior page hero ===== */
 .page-hero{
   background:linear-gradient(180deg, var(--indigo-deep) 0%, var(--indigo) 100%);

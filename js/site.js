@@ -51,13 +51,6 @@ async function ministries(){const {data}=await sb.from('ministries').select('*')
 async function testimonies(){const g=$('.test-masonry');if(!g)return;const {data}=await sb.from('testimonies').select('*').eq('status','approved').order('created_at',{ascending:false});if(!data||!data.length)return;
  g.innerHTML=data.map(t=>'<div class="test-card"><span class="fmt">Written · '+esc(t.category)+'</span><p>“'+esc(t.content)+'”</p><div class="who"><div class="avatar"></div><span>'+esc(t.name)+'</span></div></div>').join('')}
 
-
-async function loadMinistryMembers(){
- const sec=document.querySelector('.members-section');if(!sec)return;
- const slug=sec.dataset.membersSlug;if(!slug)return;
- const grid=document.getElementById('members-grid-'+slug);if(!grid)return;
- const {data,error}=await sb.from('ministry_signups').select('name,involvement,created_at').eq('ministry_slug',slug).eq('status','approved').order('created_at',{ascending:false});
- if(error||!data||!data.length){grid.innerHTML='<p class="members-empty">No approved members listed yet. Be the first to join!</p>';return;}
  grid.innerHTML=data.map(function(m){
   var initials=(m.name||'?').split(' ').map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();
   var date=m.created_at?new Date(m.created_at).toLocaleDateString('en-KE',{month:'short',year:'numeric'}):'';
@@ -67,6 +60,6 @@ async function loadMinistryMembers(){
 const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
 s.onload=async()=>{sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
  const r=await sb.from('site_settings').select('value').eq('key','links').maybeSingle();if(r.data&&r.data.value)L=r.data.value;
- sermons();events();ministries();testimonies();loadMinistryMembers()};
+ sermons();events();ministries();testimonies()};
 document.head.appendChild(s);
 })();
