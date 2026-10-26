@@ -86,7 +86,7 @@ const T={
   prayer_requests:{n:'Prayer requests',nonew:1,cols:['name','category','status','prayed_count','created_at'],f:['content:area','category','confidential:bool','status:'+ST('open','answered','hidden')]},
   contact_messages:{n:'Messages',nonew:1,cols:['name','email','subject','message','status','created_at'],f:['status:'+ST('new','read','replied')]},
   event_registrations:{n:'Event registrations',nonew:1,cols:['event_title','name','email','phone','volunteer','checkin_token','checked_in','created_at'],f:['checked_in:bool']},
-  ministry_signups:{n:'Ministry sign-ups',nonew:1,cols:['ministry_slug','name','email','phone','involvement','created_at'],f:[]},
+  ministry_signups:{n:'Ministry sign-ups',nonew:1,cols:['ministry_slug','name','email','phone','involvement','status','created_at'],f:['status:select:pending,approved,rejected','notes:area']},
   membership_registrations:{n:'Membership registrations',nonew:1,cols:['first_name','last_name','phone','email','country','attending_since','status','created_at'],f:['status:select:pending,approved,rejected','notes:area']},
   newsletter_subscribers:{n:'Subscribers',nonew:1,cols:['email','created_at'],f:[]},
   donations:{n:'Donations',nonew:1,cols:['donor_name','donor_email','amount_kes','fund','method','status','created_at'],f:['status:'+ST('pending','confirmed','failed')]},
@@ -98,12 +98,13 @@ let cur,rows=[];
 const nav=()=>{
   $('#nav').innerHTML='<a data-v="dash">Dashboard</a>'+
     '<a data-v="report">Report</a>'+
+    '<a data-v="minmembers">Ministry Members</a>'+
     Object.keys(T).map(k=>'<a data-v="'+k+'">'+T[k].n+'</a>').join('')+
     '<a data-v="set">Live &amp; listen links</a>';
   $('#nav').onclick=e=>{
     const v=e.target.dataset.v;if(!v)return;
     [...$('#nav').children].forEach(a=>a.classList.toggle('on',a===e.target));
-    if(v==='dash')dash();else if(v==='set')settings();else if(v==='report')report();else list(v);
+    if(v==='dash')dash();else if(v==='set')settings();else if(v==='report')report();else if(v==='minmembers')ministryMembers();else list(v);
   }
 };
 
@@ -329,7 +330,7 @@ async function report(){
   <div class="chart-grid">
     <div class="chart-box"><h4>Monthly Activity (last 6 months)</h4><canvas id="ch-trend"></canvas></div>
     <div class="chart-box"><h4>Prayer Request Categories</h4><canvas id="ch-prayer"></canvas></div>
-    <div class="chart-box" id="ch-ministry-box"><h4>Ministry Sign-ups Distribution <span id="min-live-badge" style="font-size:10px;background:#1a7a4a;color:#fff;padding:2px 7px;border-radius:20px;font-family:monospace;font-weight:400;vertical-align:middle;margin-left:4px">● LIVE</span></h4><canvas id="ch-ministry"></canvas><div id="min-total" style="text-align:center;font-size:12px;color:#999;margin-top:6px"></div></div>
+    <div class="chart-box" id="ch-ministry-box"><h4>Ministry Members (Approved) <span id="min-live-badge" style="font-size:10px;background:#1a7a4a;color:#fff;padding:2px 7px;border-radius:20px;font-family:monospace;font-weight:400;vertical-align:middle;margin-left:4px">● LIVE</span></h4><canvas id="ch-ministry"></canvas><div id="min-total" style="text-align:center;font-size:12px;color:#999;margin-top:6px"></div></div>
     <div class="chart-box"><h4>Event Registrations by Event</h4><canvas id="ch-events"></canvas></div>
   </div>
   <div class="chart-grid wide">
@@ -366,18 +367,19 @@ async function report(){
   if(pCatLabels.length){mkChart('ch-prayer','doughnut',pCatLabels,[{data:pCatVals,backgroundColor:PALETTE,borderWidth:2,borderColor:'#fff'}]);}
   else{document.getElementById('ch-prayer').parentElement.innerHTML='<h4>Prayer Request Categories</h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No data yet</p>';}
 
-  // Chart 3: Ministry sign-ups PIE — live updating
+  // Chart 3: Ministry sign-ups PIE — live updating (approved only)
   let minChartInstance=null;
   const buildMinPie=data=>{
-    const minMap=data.reduce((m,s)=>{const k=(s.ministry_slug||'other').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());m[k]=(m[k]||0)+1;return m},{});
+    const approved=data.filter(s=>s.status==='approved');
+    const minMap=approved.reduce((m,s)=>{const k=(s.ministry_slug||'other').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());m[k]=(m[k]||0)+1;return m},{});
     const minLabels=Object.keys(minMap).sort((a,b)=>minMap[b]-minMap[a]);
     const minVals=minLabels.map(k=>minMap[k]);
     const total=minVals.reduce((s,v)=>s+v,0);
     const totEl=document.getElementById('min-total');
-    if(totEl)totEl.textContent=total+' total sign-up'+(total!==1?'s':'');
+    if(totEl)totEl.textContent=total+' verified member'+(total!==1?'s across all ministries':'');
     if(!minLabels.length){
       const box=document.getElementById('ch-ministry-box');
-      if(box)box.innerHTML='<h4>Ministry Sign-ups Distribution <span style="font-size:10px;background:#1a7a4a;color:#fff;padding:2px 7px;border-radius:20px;font-family:monospace">● LIVE</span></h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No sign-ups yet</p>';
+      if(box)box.innerHTML='<h4>Ministry Members (Approved) <span style="font-size:10px;background:#1a7a4a;color:#fff;padding:2px 7px;border-radius:20px;font-family:monospace">● LIVE</span></h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No approved members yet</p>';
       return;
     }
     const ctx=document.getElementById('ch-ministry');
@@ -397,13 +399,18 @@ async function report(){
   };
   buildMinPie(msData);
 
-  // Realtime subscription — updates pie whenever a new ministry signup is inserted
+  // Realtime subscription — updates pie whenever a signup is inserted OR status updated (approved)
   let liveMs=[...msData];
   const minChannel=sb.channel('ministry-signups-live')
     .on('postgres_changes',{event:'INSERT',schema:'public',table:'ministry_signups'},payload=>{
       liveMs=[...liveMs,payload.new];
       buildMinPie(liveMs);
-      // Flash the LIVE badge
+      const badge=document.getElementById('min-live-badge');
+      if(badge){badge.style.background='#dda23d';setTimeout(()=>{if(badge)badge.style.background='#1a7a4a';},1200);}
+    })
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'ministry_signups'},payload=>{
+      liveMs=liveMs.map(m=>m.id===payload.new.id?payload.new:m);
+      buildMinPie(liveMs);
       const badge=document.getElementById('min-live-badge');
       if(badge){badge.style.background='#dda23d';setTimeout(()=>{if(badge)badge.style.background='#1a7a4a';},1200);}
     })
@@ -445,6 +452,91 @@ async function report(){
   btn.className='l regen-btn';btn.textContent='↻ Regenerate';
   btn.onclick=report;
   $('#ai-report').appendChild(btn);
+}
+
+/* ══════════════════════════════════════
+   MINISTRY MEMBERS VIEW
+══════════════════════════════════════ */
+async function ministryMembers(){
+  const r=await sb.from('ministry_signups').select('*').order('created_at',{ascending:false}).limit(1000);
+  if(r.error){$('#main').innerHTML='<p>'+esc(r.error.message)+'</p>';return;}
+  const all=r.data||[];
+
+  // Group by ministry
+  const MINISTRIES=['children','teens','youth','mens','womens','worship','media','evangelism','hospitality','ushering','counseling','missions'];
+  const LABELS={'children':"Children's Ministry",'teens':'Teens Ministry','youth':'Youth Ministry','mens':"Men's Fellowship",'womens':"Women's Fellowship",'worship':'Worship Ministry','media':'Media Ministry','evangelism':'Evangelism Team','hospitality':'Hospitality Ministry','ushering':'Ushering Department','counseling':'Counseling Ministry','missions':'Missions'};
+
+  const grouped=MINISTRIES.reduce((m,s)=>{m[s]=all.filter(x=>x.ministry_slug===s);return m},{});
+
+  const statusBadge=s=>{
+    const c={pending:'#e0a000',approved:'#1a7a4a',rejected:'#c0392b'}[s]||'#999';
+    return`<span style="background:${c};color:#fff;font-size:10px;padding:2px 8px;border-radius:20px;font-family:monospace">${s||'pending'}</span>`;
+  };
+
+  let html='<div class="bar"><h2>Ministry Members</h2><button class="l" id="csv-all">Export All CSV</button></div>';
+
+  MINISTRIES.forEach(slug=>{
+    const members=grouped[slug]||[];
+    const approved=members.filter(m=>m.status==='approved');
+    const pending=members.filter(m=>m.status==='pending'||!m.status);
+    const rejected=members.filter(m=>m.status==='rejected');
+
+    html+=`<div style="margin-bottom:32px;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden">
+      <div style="background:var(--indigo);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px">
+        <strong style="font-size:15px">${esc(LABELS[slug]||slug)}</strong>
+        <span style="background:#1a7a4a;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px">${approved.length} approved</span>
+        ${pending.length?`<span style="background:#e0a000;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px">${pending.length} pending</span>`:''}
+        ${rejected.length?`<span style="background:#c0392b;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px">${rejected.length} rejected</span>`:''}
+      </div>`;
+
+    if(!members.length){
+      html+=`<p style="padding:16px 18px;color:#999;font-size:13px">No sign-ups yet for this ministry.</p>`;
+    } else {
+      html+=`<div class="w"><table>
+        <tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Interest</th><th>Status</th><th>Notes</th><th>Date</th><th>Actions</th></tr>
+        ${members.map((m,i)=>`<tr>
+          <td style="color:#999;font-size:11px">${m.id}</td>
+          <td><strong>${esc(m.name||'–')}</strong></td>
+          <td>${esc(m.email||'–')}</td>
+          <td>${esc(m.phone||'–')}</td>
+          <td>${esc(m.involvement||'–')}</td>
+          <td>${statusBadge(m.status)}</td>
+          <td style="max-width:160px;font-size:12px;color:#666">${esc((m.notes||'').slice(0,80))}</td>
+          <td style="font-size:11px;color:#999;white-space:nowrap">${m.created_at?new Date(m.created_at).toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'}):''}</td>
+          <td style="white-space:nowrap">
+            ${m.status!=='approved'?`<button class="g" style="font-size:11px;padding:4px 10px" data-approve="${m.id}" data-slug="${slug}">✓ Approve</button> `:''}
+            ${m.status!=='rejected'?`<button class="l" style="font-size:11px;padding:4px 10px;color:var(--red);border-color:var(--red)" data-reject="${m.id}" data-slug="${slug}">✗ Reject</button>`:''}
+          </td>
+        </tr>`).join('')}
+        </table></div>`;
+    }
+    html+=`</div>`;
+  });
+
+  $('#main').innerHTML=html;
+
+  // Approve / Reject handlers
+  $('#main').addEventListener('click',async e=>{
+    const aid=e.target.dataset.approve;
+    const rid=e.target.dataset.reject;
+    if(aid){
+      const x=await sb.from('ministry_signups').update({status:'approved'}).eq('id',parseInt(aid));
+      if(x.error)alert(x.error.message);else ministryMembers();
+    }
+    if(rid){
+      const x=await sb.from('ministry_signups').update({status:'rejected'}).eq('id',parseInt(rid));
+      if(x.error)alert(x.error.message);else ministryMembers();
+    }
+  });
+
+  // Export all CSV
+  $('#csv-all').onclick=()=>{
+    const k=['id','ministry_slug','name','email','phone','involvement','status','notes','created_at'];
+    const b=[k.join(',')].concat(all.map(row=>k.map(c=>'"'+String(row[c]??'').replace(/"/g,'""')+'"').join(','))).join('\n');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([b],{type:'text/csv'}));
+    a.download='ministry_members.csv';a.click();
+  };
 }
 
 /* ══════════════════════════════════════

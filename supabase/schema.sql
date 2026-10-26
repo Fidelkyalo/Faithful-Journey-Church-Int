@@ -15,7 +15,7 @@ create table if not exists public.prayer_requests(id bigint generated always as 
 create table if not exists public.contact_messages(id bigint generated always as identity primary key,name text,email text,phone text,subject text,message text,status text default 'new',created_at timestamptz default now());
 create table if not exists public.newsletter_subscribers(id bigint generated always as identity primary key,email text unique not null,created_at timestamptz default now());
 create table if not exists public.event_registrations(id bigint generated always as identity primary key,event_title text,name text,email text,phone text,volunteer boolean default false,checkin_token text,checked_in boolean default false,created_at timestamptz default now());
-create table if not exists public.ministry_signups(id bigint generated always as identity primary key,ministry_slug text,name text,email text,phone text,involvement text,created_at timestamptz default now());
+create table if not exists public.ministry_signups(id bigint generated always as identity primary key,ministry_slug text,name text,email text,phone text,involvement text,status text default 'pending',notes text,created_at timestamptz default now());
 create table if not exists public.membership_registrations(id bigint generated always as identity primary key,first_name text,last_name text,phone text,email text,country text,attending_since text,baptized text,ministry_interest text,notes text,status text default 'pending',created_at timestamptz default now());
 create table if not exists public.donations(id bigint generated always as identity primary key,donor_name text,donor_email text,amount_kes numeric,fund text,method text,phone text,recurring boolean default false,status text default 'pending',created_at timestamptz default now());
 create table if not exists public.site_settings(key text primary key,value jsonb);
@@ -44,6 +44,7 @@ drop policy if exists pub_ins on public.contact_messages; create policy pub_ins 
 drop policy if exists pub_ins on public.newsletter_subscribers; create policy pub_ins on public.newsletter_subscribers for insert with check(true);
 drop policy if exists pub_ins on public.event_registrations; create policy pub_ins on public.event_registrations for insert with check(checked_in=false);
 drop policy if exists pub_ins on public.ministry_signups; create policy pub_ins on public.ministry_signups for insert with check(true);
+drop policy if exists pub_read on public.ministry_signups; create policy pub_read on public.ministry_signups for select using(status='approved');
 drop policy if exists pub_ins on public.membership_registrations; create policy pub_ins on public.membership_registrations for insert with check(status='pending');
 drop policy if exists pub_ins on public.donations; create policy pub_ins on public.donations for insert with check(status='pending');
 end $$;
