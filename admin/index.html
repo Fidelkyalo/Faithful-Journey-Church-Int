@@ -89,7 +89,7 @@ let cur,rows=[];
 
 const nav=()=>{
   $('#nav').innerHTML='<a data-v="dash">Dashboard</a>'+
-    '<a data-v="report">&#x2728; AI Report</a>'+
+    '<a data-v="report">Report</a>'+
     Object.keys(T).map(k=>'<a data-v="'+k+'">'+T[k].n+'</a>').join('')+
     '<a data-v="set">Live &amp; listen links</a>';
   $('#nav').onclick=e=>{
@@ -116,7 +116,7 @@ async function dash(){
   const counts=q.map((x,i)=>r[i].count??0);
   const urgent=i=>counts[i]>0;
   $('#main').innerHTML=
-    '<div class="bar"><h2>Dashboard</h2><button class="ai" onclick="report()">&#x2728; Generate AI Report</button></div>'+
+    '<div class="bar"><h2>Dashboard</h2><button class="ai" onclick="report()">&#x2728; Generate Report</button></div>'+
     '<div class="cards">'+q.map((x,i)=>{
       const cls=urgent(i)&&[2,4,5].includes(i)?'urgent':urgent(i)&&[3,7].includes(i)?'warn':'';
       return'<div class="card '+cls+'" style="cursor:pointer" onclick="navTo(\''+['sermons','events','testimonies','prayer_requests','contact_messages','membership_registrations','newsletter_subscribers','donations'][i]+'\')"><b>'+counts[i]+'</b>'+x[0]+'</div>';
