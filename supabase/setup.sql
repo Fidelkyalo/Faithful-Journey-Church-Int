@@ -17,13 +17,14 @@ create table if not exists public.testimonies(id bigint generated always as iden
 create table if not exists public.prayer_requests(id bigint generated always as identity primary key,name text,email text,category text,content text not null,confidential boolean default false,prayed_count int default 0,status text default 'open',created_at timestamptz default now());
 create table if not exists public.contact_messages(id bigint generated always as identity primary key,name text,email text,phone text,subject text,message text,status text default 'new',created_at timestamptz default now());
 create table if not exists public.newsletter_subscribers(id bigint generated always as identity primary key,email text unique not null,created_at timestamptz default now());
-create table if not exists public.event_registrations(id bigint generated always as identity primary key,event_title text,name text,email text,volunteer boolean default false,checkin_token text,checked_in boolean default false,created_at timestamptz default now());
+create table if not exists public.event_registrations(id bigint generated always as identity primary key,event_title text,name text,email text,phone text,volunteer boolean default false,checkin_token text,checked_in boolean default false,created_at timestamptz default now());
 create table if not exists public.ministry_signups(id bigint generated always as identity primary key,ministry_slug text,name text,email text,phone text,involvement text,created_at timestamptz default now());
+create table if not exists public.membership_registrations(id bigint generated always as identity primary key,first_name text,last_name text,phone text,email text,country text,attending_since text,baptized text,ministry_interest text,notes text,status text default 'pending',created_at timestamptz default now());
 create table if not exists public.donations(id bigint generated always as identity primary key,donor_name text,donor_email text,amount_kes numeric,fund text,method text,phone text,recurring boolean default false,status text default 'pending',created_at timestamptz default now());
 create table if not exists public.site_settings(key text primary key,value jsonb);
 
 do $$ declare t text; begin
-foreach t in array array['sermons','events','ministries','testimonies','prayer_requests','contact_messages','newsletter_subscribers','event_registrations','ministry_signups','donations','site_settings'] loop
+foreach t in array array['sermons','events','ministries','testimonies','prayer_requests','contact_messages','newsletter_subscribers','event_registrations','ministry_signups','membership_registrations','donations','site_settings'] loop
  execute format('alter table public.%I enable row level security',t);
  execute format('drop policy if exists staff_all on public.%I',t);
  execute format('create policy staff_all on public.%I for all using(public.is_staff()) with check(public.is_staff())',t);

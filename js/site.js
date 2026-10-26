@@ -21,7 +21,8 @@ function build(k,v,f){const base={name:v.name,email:v.email};
  prayer:['prayer_requests',{name:v.name,email:v.email||null,category:T(v.sel[0])||null,content:v.msg,confidential:v.chk},'Your prayer request has been received.'],
  testimony:['testimonies',{name:v.name,category:T(v.sel[0]),format:T(v.sel[1]),content:v.msg,public_ok:v.chk},'Thank you for sharing - our team will review it.'],
  ministry_join:['ministry_signups',{ministry_slug:(($('[data-slug]')||{dataset:{}}).dataset.slug)||null,...base,phone:v.phone,involvement:v.sel[0]},'Thank you - the ministry will be in touch.'],
- rsvp:['event_registrations',{event_title:v.sel[0],...base,volunteer:v.chk,checkin_token:tok},'You’re registered! Your check-in code: '+tok],
+ membership:['membership_registrations',{first_name:v.name.split(' ')[0]||v.name,last_name:v.name.split(' ').slice(1).join(' ')||'',phone:v.phone,email:v.email,country:v.sel[0],attending_since:v.sel[1],baptized:v.sel[2],ministry_interest:v.sel[3],notes:v.msg,status:'pending'},'Thank you! We will be in touch within 48 hours to confirm your registration.'],
+ rsvp:['event_registrations',{event_title:v.sel[0],...base,phone:v.phone,volunteer:v.chk,checkin_token:tok},'You’re registered! Your check-in code: '+tok],
  donation:['donations',{donor_name:v.name,donor_email:v.email,amount_kes:parseInt(($('#amtLabel')||{textContent:''}).textContent.replace(/\D/g,''))||0,fund:(($('input[name=fund]:checked',f)||{}).parentNode||{textContent:''}).textContent.trim(),method:(($('.pt.active',f)||{}).textContent)||'',phone:v.phone,recurring:v.chk},'']
  })[k]}
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();

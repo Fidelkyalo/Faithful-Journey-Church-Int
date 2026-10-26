@@ -29,8 +29,9 @@ const T={
  testimonies:{n:'Testimonies',nonew:1,cols:['name','category','status','created_at'],f:['name','category','format','content:area','status:'+ST('pending','approved','rejected')]},
  prayer_requests:{n:'Prayer requests',nonew:1,cols:['name','category','status','prayed_count','created_at'],f:['content:area','category','confidential:bool','status:'+ST('open','answered','hidden')]},
  contact_messages:{n:'Messages',nonew:1,cols:['name','email','subject','message','status','created_at'],f:['status:'+ST('new','read','replied')]},
- event_registrations:{n:'Event registrations',nonew:1,cols:['event_title','name','email','volunteer','checkin_token','checked_in'],f:['checked_in:bool']},
+ event_registrations:{n:'Event registrations',nonew:1,cols:['event_title','name','email','phone','volunteer','checkin_token','checked_in','created_at'],f:['checked_in:bool']},
  ministry_signups:{n:'Ministry sign-ups',nonew:1,cols:['ministry_slug','name','email','phone','involvement','created_at'],f:[]},
+ membership_registrations:{n:'Membership registrations',nonew:1,cols:['first_name','last_name','phone','email','country','attending_since','status','created_at'],f:['status:select:pending,approved,rejected','notes:area']},
  newsletter_subscribers:{n:'Subscribers',nonew:1,cols:['email','created_at'],f:[]},
  donations:{n:'Donations',nonew:1,cols:['donor_name','donor_email','amount_kes','fund','method','status','created_at'],f:['status:'+ST('pending','confirmed','failed')]},
  profiles:{n:'Users & admins',nonew:1,nodel:1,cols:['full_name','email','role','created_at'],f:['full_name','role:'+ST('member','editor','admin')]}
@@ -38,7 +39,7 @@ const T={
 let cur,rows=[];
 const nav=()=>{$('#nav').innerHTML='<a data-v="dash">Dashboard</a>'+Object.keys(T).map(k=>'<a data-v="'+k+'">'+T[k].n+'</a>').join('')+'<a data-v="set">Live &amp; listen links</a>';
  $('#nav').onclick=e=>{const v=e.target.dataset.v;if(!v)return;[...$('#nav').children].forEach(a=>a.classList.toggle('on',a===e.target));v==='dash'?dash():v==='set'?settings():list(v)}};
-async function dash(){const q=[['Sermons','sermons'],['Events','events'],['Pending testimonies','testimonies','status','pending'],['Open prayer requests','prayer_requests','status','open'],['New messages','contact_messages','status','new'],['Subscribers','newsletter_subscribers'],['Pending donations','donations','status','pending']];
+async function dash(){const q=[['Sermons','sermons'],['Events','events'],['Pending testimonies','testimonies','status','pending'],['Open prayer requests','prayer_requests','status','open'],['New messages','contact_messages','status','new'],['Pending memberships','membership_registrations','status','pending'],['Subscribers','newsletter_subscribers'],['Pending donations','donations','status','pending']];
  const r=await Promise.all(q.map(x=>{let b=sb.from(x[1]).select('*',{count:'exact',head:true});if(x[2])b=b.eq(x[2],x[3]);return b}));
  $('#main').innerHTML='<div class="bar"><h2>Dashboard</h2></div><div class="cards">'+q.map((x,i)=>'<div class="card"><b>'+(r[i].count??'–')+'</b>'+x[0]+'</div>').join('')+'</div>'}
 async function list(t){cur=t;const c=T[t],r=await sb.from(t).select('*').order(c.o||'created_at',{ascending:!!c.asc}).limit(500);if(r.error){$('#main').innerHTML='<p>'+esc(r.error.message)+'</p>';return}rows=r.data;
