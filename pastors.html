@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Pastors | Faithful Journey Church International</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.pastors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+  margin-top: 48px;
+}
+.pastor-card {
+  background: var(--card-bg);
+  border: 1px solid var(--paper-line);
+  border-top: 3px solid transparent;
+  border-radius: 2px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
+  position: relative;
+  cursor: default;
+}
+.pastor-card:hover {
+  transform: translateY(-8px);
+  border-top-color: var(--gold);
+  box-shadow: 0 24px 60px -20px rgba(221,162,61,0.25), 0 8px 32px rgba(0,0,0,0.4);
+}
+.pastor-photo {
+  aspect-ratio: 4/4.2;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1b2647, #0d1021);
+}
+.pastor-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.pastor-card:hover .pastor-photo img { transform: scale(1.05); }
+.pastor-initials {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 42px;
+  color: rgba(255,253,248,0.18); font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.gender-badge {
+  position: absolute; top: 14px; right: 14px;
+  background: var(--gold); color: var(--indigo-deep);
+  font-size: 11px; font-weight: 700;
+  padding: 4px 10px; border-radius: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.04em;
+  z-index: 2;
+}
+.pastor-body {
+  padding: 22px 22px 0;
+}
+.pastor-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--white); margin-bottom: 4px; line-height: 1.2;
+}
+.pastor-role {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--rust);
+  margin-bottom: 14px; display: block;
+}
+.pastor-ministry {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--indigo-deep); border: 1px solid var(--paper-line);
+  padding: 5px 12px; border-radius: 20px;
+  font-size: 11.5px; color: var(--ink-soft);
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 18px;
+}
+.pastor-contact {
+  border-top: 1px solid var(--paper-line);
+  padding: 16px 22px;
+  display: grid; gap: 8px;
+  max-height: 0; overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+  padding-top: 0; padding-bottom: 0;
+}
+.pastor-card:hover .pastor-contact {
+  max-height: 120px;
+  opacity: 1;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.pastor-contact a {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--ink-soft);
+  transition: color 0.2s;
+}
+.pastor-contact a:hover { color: var(--gold-soft); }
+.pastor-contact .icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(221,162,61,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0;
+  border: 1px solid rgba(221,162,61,0.2);
+}
+.pastor-footer {
+  padding: 0 22px 20px;
+}
+.pastor-footer a {
+  font-size: 13px; color: var(--gold);
+  border-bottom: 1px solid rgba(221,162,61,0.35);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+  display: inline-block;
+}
+.pastor-footer a:hover { color: var(--gold-soft); border-color: var(--gold-soft); }
+.pastor-footer .multi-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.apostle-note {
+  background: linear-gradient(135deg, var(--indigo-deep), #0d1428);
+  border: 1px solid rgba(221,162,61,0.25);
+  border-radius: 2px;
+  padding: 48px 52px;
+  margin-top: 60px;
+  position: relative; overflow: hidden;
+}
+.apostle-note::before {
+  content: "\201C";
+  position: absolute; top: -16px; right: 36px;
+  font-family: 'Fraunces', serif; font-size: 160px;
+  color: var(--gold); opacity: 0.08; line-height: 1;
+  pointer-events: none;
+}
+.apostle-note blockquote {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(17px, 2vw, 23px);
+  font-style: italic; color: var(--white);
+  line-height: 1.65; max-width: 780px;
+  position: relative; z-index: 1; margin: 0 0 24px;
+}
+.apostle-note .sig {
+  display: flex; align-items: center; gap: 16px;
+}
+.apostle-note .sig .av {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--rust));
+  overflow: hidden; flex-shrink: 0;
+}
+.apostle-note .sig .av img { width: 100%; height: 100%; object-fit: cover; }
+.apostle-note .sig .sname { font-size: 14.5px; font-weight: 600; color: var(--white); }
+.apostle-note .sig .srole {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--gold-soft); margin-top: 2px;
+}
+@media (max-width: 600px) {
+  .pastors-grid { grid-template-columns: 1fr; }
+  .apostle-note { padding: 32px 28px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
+        <path d="M16 2 L16 30" stroke="#dda23d" stroke-width="1.4"/>
+        <path d="M4 24 Q16 10 28 24" stroke="#f8f3e7" stroke-width="1.6" fill="none"/>
+        <circle cx="16" cy="9" r="3.2" fill="#dda23d"/>
+      </svg>
+      <span class="brand-text">Faithful Journey<span>Church International</span></span>
+    </a>
+    <nav class="path-nav">
+      <svg viewBox="0 0 100 2" preserveAspectRatio="none"><line x1="0" y1="1" x2="100" y2="1" stroke="rgba(255,253,248,0.14)" stroke-width="1"/></svg>
+      <ul>
+        <li><a href="about.html"><span class="dot"></span>About</a></li>
+        <li><a href="sermons.html"><span class="dot"></span>Sermons</a></li>
+        <li><a href="ministries.html"><span class="dot"></span>Ministries</a></li>
+        <li><a href="pastors.html" class="active"><span class="dot"></span>Pastors</a></li>
+        <li><a href="events.html"><span class="dot"></span>Events</a></li>
+        <li><a href="prayer.html"><span class="dot"></span>Prayer</a></li>
+        <li><a href="contact.html"><span class="dot"></span>Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="membership.html" class="btn btn-gold">Become a Member</a>
+      <a href="give.html" class="btn btn-outline" style="border-color:var(--gold-soft);color:var(--gold-soft);">Give Online</a>
+      <button type="button" class="btn btn-outline" data-open="watch"><span class="live-dot"></span>Watch Live</button>
+      <button type="button" class="btn btn-outline" data-open="listen">Listen on the Go</button>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="about.html">About</a>
+  <a href="sermons.html">Sermons</a>
+  <a href="ministries.html">Ministries</a>
+  <a href="pastors.html">Pastors</a>
+  <a href="missions.html" class="sub-link">↳ Missions</a>
+  <a href="events.html">Events</a>
+  <a href="media.html">Media Centre</a>
+  <a href="resources.html">Resources</a>
+  <a href="testimonies.html">Testimonies</a>
+  <a href="prayer.html">Prayer Wall</a>
+  <a href="contact.html">Contact</a>
+  <a href="membership.html" class="btn btn-gold">Become a Member</a>
+  <a href="give.html" class="btn btn-outline" style="border-color:var(--gold-soft);color:var(--gold-soft);">Give Online</a>
+  <button type="button" class="btn btn-outline" data-open="watch"><span class="live-dot"></span>Watch Live</button>
+  <button type="button" class="btn btn-outline" data-open="listen">Listen on the Go</button>
+</div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Our Pastors</div>
+    <h1>Meet the shepherds.</h1>
+    <p class="lede">Every pastor at Faithful Journey carries a specific calling — a ministry, a people, and a God-given assignment. Get to know them.</p>
+  </div>
+  <svg class="page-hero-road" viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0 40 C 400 10, 900 60, 1440 20" stroke="rgba(221,162,61,0.35)" stroke-width="1.5" fill="none" stroke-dasharray="2 10"/>
+  </svg>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Our Leadership Team</div>
+      <h2>Called, trained, and sent.</h2>
+      <p>Twelve shepherds. One mission. A church that knows your name.</p>
+    </div>
+
+    <div class="pastors-grid">
+
+      <!-- 1. Apostle Fidel Kyalo -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/fidel.jpg" alt="Apostle Fidel Kyalo" onerror="this.style.display='none'">
+          <div class="pastor-initials">FK</div>
+          <span class="gender-badge">♂ Male</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Apostle Fidel Kyalo</div>
+          <span class="pastor-role">Lead Pastor</span>
+          <div class="pastor-ministry">⛪ All Ministries</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <a href="about.html#leadership">View Ministry →</a>
+        </div>
+      </div>
+
+      <!-- 2. Rev. Faraja Kyalo -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/faraja.jpg" alt="Rev. Faraja Kyalo" onerror="this.style.display='none'">
+          <div class="pastor-initials">FK</div>
+          <span class="gender-badge">♀ Female</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Rev. Faraja Kyalo</div>
+          <span class="pastor-role">Lead Pastor</span>
+          <div class="pastor-ministry">🌸 Women's Fellowship</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <a href="ministry-womens.html">View Ministry →</a>
+        </div>
+      </div>
+
+      <!-- 3. Rev. Timothy Kyalo -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/timothy.jpg" alt="Rev. Timothy Kyalo" onerror="this.style.display='none'">
+          <div class="pastor-initials">TK</div>
+          <span class="gender-badge">♂ Male</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Rev. Timothy Kyalo</div>
+          <span class="pastor-role">Associate Pastor</span>
+          <div class="pastor-ministry">🤝 Men's Fellowship</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <a href="ministry-mens.html">View Ministry →</a>
+        </div>
+      </div>
+
+      <!-- 4. Pastor Grace Karanja -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/children.jpg" alt="Pastor Grace Karanja" onerror="this.style.display='none'">
+          <div class="pastor-initials">GK</div>
+          <span class="gender-badge">♀ Female</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Pastor Grace Karanja</div>
+          <span class="pastor-role">Children's Ministry Pastor</span>
+          <div class="pastor-ministry">🌟 Children's Ministry</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <a href="ministry-children.html">View Ministry →</a>
+        </div>
+      </div>
+
+      <!-- 5. Pastor Amos Kiptoo -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/teens.jpg" alt="Pastor Amos Kiptoo" onerror="this.style.display='none'">
+          <div class="pastor-initials">AK</div>
+          <span class="gender-badge">♂ Male</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Pastor Amos Kiptoo</div>
+          <span class="pastor-role">Teens Ministry Pastor</span>
+          <div class="pastor-ministry">🔥 Teens Ministry</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <a href="ministry-teens.html">View Ministry →</a>
+        </div>
+      </div>
+
+      <!-- 6. Rev. Chris Mwangi -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/youth.jpg" alt="Rev. Chris Mwangi" onerror="this.style.display='none'">
+          <div class="pastor-initials">CM</div>
+          <span class="gender-badge">♂ Male</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Rev. Chris Mwangi</div>
+          <span class="pastor-role">Youth Pastor</span>
+          <div class="pastor-ministry">⚡ Youth Ministry</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <a href="ministry-youth.html">View Ministry →</a>
+        </div>
+      </div>
+
+      <!-- 7. Rev. Wilson Kamau -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/worship.jpg" alt="Rev. Wilson Kamau" onerror="this.style.display='none'">
+          <div class="pastor-initials">WK</div>
+          <span class="gender-badge">♂ Male</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Rev. Wilson Kamau</div>
+          <span class="pastor-role">Worship Pastor</span>
+          <div class="pastor-ministry">🎵 Worship Ministry</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <a href="ministry-worship.html">View Ministry →</a>
+        </div>
+      </div>
+
+      <!-- 8. Rev. Ann Mdzhomba -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/media.jpg" alt="Rev. Ann Mdzhomba" onerror="this.style.display='none'">
+          <div class="pastor-initials">AM</div>
+          <span class="gender-badge">♀ Female</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Rev. Ann Mdzhomba</div>
+          <span class="pastor-role">Media Ministry Pastor</span>
+          <div class="pastor-ministry">📡 Media Ministry</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <a href="ministry-media.html">View Ministry →</a>
+        </div>
+      </div>
+
+      <!-- 9+12. Rev. Wisdom Gitonga — Evangelism & Missions (combined) -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/evangelism.jpg" alt="Rev. Wisdom Gitonga" onerror="this.style.display='none'">
+          <div class="pastor-initials">WG</div>
+          <span class="gender-badge">♂ Male</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Rev. Wisdom Gitonga</div>
+          <span class="pastor-role">Evangelism &amp; Missions Pastor</span>
+          <div class="pastor-ministry">🌍 Evangelism &amp; Missions</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <div class="multi-links">
+            <a href="ministry-evangelism.html">Evangelism →</a>
+            <a href="missions.html">Missions →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. Rev. Joy Kyalo -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/hospitality.jpg" alt="Rev. Joy Kyalo" onerror="this.style.display='none'">
+          <div class="pastor-initials">JK</div>
+          <span class="gender-badge">♀ Female</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Rev. Joy Kyalo</div>
+          <span class="pastor-role">Hospitality &amp; Ushering Pastor</span>
+          <div class="pastor-ministry">🤲 Hospitality &amp; Ushering</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <a href="ministry-hospitality.html">View Ministry →</a>
+        </div>
+      </div>
+
+      <!-- 11. Pastor Rebbeca Olun -->
+      <div class="pastor-card">
+        <div class="pastor-photo">
+          <img src="images/leaders/counseling.jpg" alt="Pastor Rebbeca Olun" onerror="this.style.display='none'">
+          <div class="pastor-initials">RO</div>
+          <span class="gender-badge">♀ Female</span>
+        </div>
+        <div class="pastor-body">
+          <div class="pastor-name">Pastor Rebbeca Olun</div>
+          <span class="pastor-role">Counseling Ministry Pastor</span>
+          <div class="pastor-ministry">💬 Counseling Ministry</div>
+        </div>
+        <div class="pastor-contact">
+          <a href="tel:+254700000000"><span class="icon">📞</span>+254 700 000 000</a>
+          <a href="mailto:hello@faithfuljourney.church"><span class="icon">✉️</span>hello@faithfuljourney.church</a>
+        </div>
+        <div class="pastor-footer">
+          <a href="ministry-counseling.html">View Ministry →</a>
+        </div>
+      </div>
+
+    </div><!-- /.pastors-grid -->
+
+    <!-- Apostle's Note -->
+    <div class="apostle-note">
+      <blockquote>
+        "This is our team. Each pastor has been called, trained, and sent. They are not professionals performing a service — they are shepherds who know your name. Do not hesitate to reach out to any one of them."
+      </blockquote>
+      <div class="sig">
+        <div class="av">
+          <img src="images/leaders/fidel.jpg" alt="Apostle Fidel Kyalo" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <div class="sname">Apostle Fidel Kyalo</div>
+          <div class="srole">Lead Pastor · Faithful Journey Church International</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="newsletter">
+  <div class="wrap nl-inner">
+    <h3>Stay close to what God is doing here — get weekly updates in your inbox.</h3>
+    <form class="nl-form" data-form="newsletter">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand-text">Faithful Journey<span>Church International</span></div>
+        <p>Journeying with Christ — proclaiming Him, discipling believers, and advancing the Kingdom through every generation.</p>
+        <div style="margin-top:20px; font-size:13.5px; line-height:1.9;">
+          📍 Faith Avenue, Nairobi, Kenya<br>
+          📞 +254 700 000 000<br>
+          ✉️ hello@faithfuljourney.church<br>
+          💬 WhatsApp: +254 700 000 001
+        </div>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="sermons.html">Sermons</a></li>
+          <li><a href="ministries.html">Ministries</a></li>
+          <li><a href="missions.html">↳ Missions</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="prayer.html">Prayer Wall</a></li>
+          <li><a href="testimonies.html">Testimonies</a></li>
+          <li><a href="give.html">Give Online</a></li>
+          <li><a href="media.html">Media Centre</a></li>
+          <li><a href="resources.html">Resources</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Service Times</h5>
+        <ul>
+          <li>Sunday · 8:00 &amp; 10:30 AM</li>
+          <li>Wednesday · 6:00 PM Bible Study</li>
+          <li>Friday · 6:30 PM Youth Night</li>
+          <li>First Saturdays · Prayer Vigil</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Faithful Journey Church International. All rights reserved.</span>
+      <span>Facebook · Instagram · YouTube · TikTok</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('mobileToggle');
+  const menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => menu.classList.toggle('open'));
+  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  document.querySelectorAll('[data-photo]').forEach(function(el){var i=new Image();i.onload=function(){el.style.backgroundImage="url('"+el.dataset.photo+"')";el.classList.add('has-photo');};i.src=el.dataset.photo;});
+</script>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
