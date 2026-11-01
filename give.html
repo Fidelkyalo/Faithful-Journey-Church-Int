@@ -222,6 +222,7 @@
   document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
   document.querySelectorAll('[data-photo]').forEach(function(el){var i=new Image();i.onload=function(){el.style.backgroundImage="url('"+el.dataset.photo+"')";el.classList.add('has-photo');};i.src=el.dataset.photo;});
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="js/site.js"></script>
 </body>

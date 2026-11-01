@@ -52,9 +52,8 @@ async function testimonies(){const g=$('.test-masonry');if(!g)return;const {data
  g.innerHTML=data.map(t=>'<div class="test-card"><span class="fmt">Written \u00b7 '+esc(t.category)+'</span><p>"+esc(t.content)+"</p><div class="who"><div class="avatar"></div><span>'+esc(t.name)+'</span></div></div>').join('')}
 
 if(!C.SUPABASE_ANON_KEY)return;
-const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
-s.onload=async()=>{sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
- const r=await sb.from('site_settings').select('value').eq('key','links').maybeSingle();if(r.data&&r.data.value)L=r.data.value;
- sermons();events();ministries();testimonies()};
-document.head.appendChild(s);
+// Supabase is loaded via <script> in the HTML head; initialise immediately
+sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
+sb.from('site_settings').select('value').eq('key','links').maybeSingle().then(r=>{if(r.data&&r.data.value)L=r.data.value;});
+sermons();events();ministries();testimonies();
 })();
