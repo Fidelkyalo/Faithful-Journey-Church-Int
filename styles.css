@@ -37,9 +37,9 @@
     color:var(--rust);
     display:flex; align-items:center; gap:10px;
   }
-  .eyebrow::before{content:""; width:22px; height:1px; background:var(--rust); display:inline-block;}
+  .eyebrow::before{display:none;}
   .eyebrow.on-dark{color:var(--gold-soft);}
-  .eyebrow.on-dark::before{background:var(--gold-soft);}
+  .eyebrow.on-dark::before{display:none;}
   section{position:relative;}
   img{max-width:100%; display:block;}
   button{font-family:inherit; cursor:pointer;}
