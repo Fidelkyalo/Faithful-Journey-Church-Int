@@ -167,11 +167,11 @@
   }
   .hero-verse-card p{font-family:'Fraunces', serif; font-size:22px; line-height:1.5; font-style:italic; color:var(--white); margin-bottom:18px; padding-top:14px;}
   .hero-verse-card cite{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.08em; color:var(--gold-soft); font-style:normal; text-transform:uppercase;}
-  .verse-tagline{
+  .hero-verse-card .verse-tagline{
     font-family:'IBM Plex Mono', monospace;
     font-size:11.5px;
     letter-spacing:0.08em;
-    color:var(--gold);
+    color:var(--gold) !important;
     background:none;
     font-style:normal;
     text-transform:uppercase;
