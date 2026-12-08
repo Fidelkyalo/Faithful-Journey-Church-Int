@@ -169,8 +169,8 @@
   .hero-verse-card cite{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.08em; color:var(--gold-soft); font-style:normal; text-transform:uppercase;}
   .hero-verse-card .verse-tagline{
     font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    letter-spacing:0.08em;
+    font-size:15px;
+    letter-spacing:0.1em;
     color:var(--gold) !important;
     background:none;
     font-style:normal;
