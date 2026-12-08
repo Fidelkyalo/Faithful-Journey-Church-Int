@@ -167,7 +167,20 @@
   }
   .hero-verse-card p{font-family:'Fraunces', serif; font-size:22px; line-height:1.5; font-style:italic; color:var(--white); margin-bottom:18px; padding-top:14px;}
   .hero-verse-card cite{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.08em; color:var(--gold-soft); font-style:normal; text-transform:uppercase;}
-  .verse-tagline{font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.08em; color:var(--gold); font-style:normal; text-transform:uppercase; margin-top:16px; padding-top:16px; border-top:1px solid rgba(221,162,61,0.25);}
+  .verse-tagline{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.08em;
+    color:var(--indigo-deep);
+    background:var(--gold);
+    font-style:normal;
+    text-transform:uppercase;
+    margin-top:16px;
+    padding:8px 14px;
+    text-align:center;
+    border-radius:2px;
+    display:block;
+  }
 
   /* ===== Service strip ===== */
   .strip{
