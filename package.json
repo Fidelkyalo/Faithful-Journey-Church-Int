@@ -1,0 +1,23 @@
+{
+  "name": "faithful-journey-church-int",
+  "version": "1.0.0",
+  "description": "Public website + admin panel, backed by Supabase. Static files: host on GitHub Pages, Netlify or Vercel.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fidelkyalo/Faithful-Journey-Church-Int.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Fidelkyalo/Faithful-Journey-Church-Int/issues"
+  },
+  "homepage": "https://github.com/Fidelkyalo/Faithful-Journey-Church-Int#readme",
+  "dependencies": {
+    "jimp": "^0.22.12"
+  }
+}
