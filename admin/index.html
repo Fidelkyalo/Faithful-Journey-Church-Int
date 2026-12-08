@@ -247,7 +247,7 @@ async function report(){
 
   // Overview
   report+=`WEBSITE ACTIVITY OVERVIEW\n`;
-  report+=`Faithful Journey Church International — ${ts}\n\n`;
+  report+=`Faithful Journey Church International ${ts}\n\n`;
 
   // Membership
   report+=`MEMBERSHIP\n`;
@@ -255,17 +255,17 @@ async function report(){
   if(memberships_app.count>0) report+=`, ${fmt(memberships_app.count)} approved (${pct(memberships_app.count,memberships_all.count)})`;
   report+=`.\n`;
   if(memRecent>0) report+=`${memRecent} new registration${memRecent>1?'s':''} in the last 30 days`;
-  if(topCountry) report+=` — most members from ${topCountry}`;
+  if(topCountry) report+=` most members from ${topCountry}`;
   report+=`.\n`;
   if(countries.length>1) report+=`Members registered from ${countries.length} countries: ${countries.slice(0,5).join(', ')}${countries.length>5?' and more':''}.`;
   report+=`\n\n`;
 
   // Prayer
   report+=`PRAYER WALL\n`;
-  report+=`${fmt(prayers_all.count)} prayer requests total — ${fmt(prayers_open.count)} open, ${fmt(prayers_ans.count)} answered`;
+  report+=`${fmt(prayers_all.count)} prayer requests total ${fmt(prayers_open.count)} open, ${fmt(prayers_ans.count)} answered`;
   if(prayers_ans.count>0&&prayers_all.count>0) report+=` (${pct(prayers_ans.count,prayers_all.count)} answered rate)`;
   report+=`.\n`;
-  if(totalPrayed>0) report+=`Community has prayed ${fmt(totalPrayed)} times across all requests — showing strong engagement.\n`;
+  if(totalPrayed>0) report+=`Community has prayed ${fmt(totalPrayed)} times across all requests showing strong engagement.\n`;
   if(recentPrayers>0) report+=`${recentPrayers} new request${recentPrayers>1?'s':''} submitted in the last 7 days.\n`;
   if(topPrayerCat) report+=`Most common prayer category: ${topPrayerCat}.\n`;
   report+=`\n`;
@@ -307,7 +307,7 @@ async function report(){
   // Messages
   report+=`CONTACT MESSAGES\n`;
   report+=`${fmt(messages_all.count)} message${messages_all.count!==1?'s':''} received total`;
-  if(messages_new.count>0) report+=` — ${messages_new.count} unread and awaiting response`;
+  if(messages_new.count>0) report+=` ${messages_new.count} unread and awaiting response`;
   report+=`.\n\n`;
 
   // Recommendations
@@ -315,9 +315,9 @@ async function report(){
   if((memberships_pend.count||0)>0) recs.push(`Review and process ${memberships_pend.count} pending membership registration${memberships_pend.count>1?'s':''}.`);
   if((messages_new.count||0)>0) recs.push(`Respond to ${messages_new.count} unread contact message${messages_new.count>1?'s':''}.`);
   if((testimonies_pend.count||0)>0) recs.push(`Approve or reject ${testimonies_pend.count} pending testimony submission${testimonies_pend.count>1?'s':''}.`);
-  if((prayers_open.count||0)>5) recs.push(`${prayers_open.count} prayer requests are open — consider assigning a prayer team to follow up.`);
+  if((prayers_open.count||0)>5) recs.push(`${prayers_open.count} prayer requests are open consider assigning a prayer team to follow up.`);
   if(nextEv) recs.push(`Prepare check-in logistics for "${nextEv.title}" on ${new Date(nextEv.event_date).toLocaleDateString('en-KE',{day:'numeric',month:'short'})}.`);
-  if(subWeek>0) recs.push(`Send a newsletter update — ${subWeek} new subscriber${subWeek>1?'s':''} this week.`);
+  if(subWeek>0) recs.push(`Send a newsletter update ${subWeek} new subscriber${subWeek>1?'s':''} this week.`);
   if((donations_pend.count||0)>0) recs.push(`Confirm ${donations_pend.count} pending donation record${donations_pend.count>1?'s':''}.`);
 
   if(recs.length){
@@ -326,7 +326,7 @@ async function report(){
     report+=`\n`;
   }
 
-  report+=`——\nReport generated automatically from live database · Faithful Journey Church International`;
+  report+=`\nReport generated automatically from live database · Faithful Journey Church International`;
 
   // Render charts first
   const chartsHtml=`
@@ -370,7 +370,7 @@ async function report(){
   if(pCatLabels.length){mkChart('ch-prayer','doughnut',pCatLabels,[{data:pCatVals,backgroundColor:PALETTE,borderWidth:2,borderColor:'#fff'}]);}
   else{document.getElementById('ch-prayer').parentElement.innerHTML='<h4>Prayer Request Categories</h4><p style="color:#999;font-size:13px;margin-top:30px;text-align:center">No data yet</p>';}
 
-  // Chart 3: Ministry sign-ups PIE — live updating (approved only)
+  // Chart 3: Ministry sign-ups PIE live updating (approved only)
   let minChartInstance=null;
   const buildMinPie=data=>{
     const approved=data.filter(s=>s.status==='approved');
@@ -402,7 +402,7 @@ async function report(){
   };
   buildMinPie(msData);
 
-  // Realtime subscription — updates pie whenever a signup is inserted OR status updated (approved)
+  // Realtime subscription updates pie whenever a signup is inserted OR status updated (approved)
   let liveMs=[...msData];
   const minChannel=sb.channel('ministry-signups-live')
     .on('postgres_changes',{event:'INSERT',schema:'public',table:'ministry_signups'},payload=>{
